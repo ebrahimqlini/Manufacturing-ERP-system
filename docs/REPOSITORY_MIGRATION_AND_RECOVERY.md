@@ -8,7 +8,9 @@
 
 - Default branch: `main`
 - Migration branch: `migration/paper-factory-erp-clean-repository`
-- Migration commit: `74432ea`
+- Migration snapshot commit: `74432ea`
+- Final published `main` commit at report creation: `e722c8042d8b635a028b230dc722f9ef12b516de`
+- Follow-up report commit: `e722c80` (`docs(repo): add migration and recovery report`)
 - Migration commit message: `chore(repo): replace legacy Django project with Paper Factory ERP`
 - Git history: preserved; this is a normal commit on top of the existing repository history, without force-push or history rewrite.
 
