@@ -1,9 +1,4 @@
-enum UserRole {
-  owner,
-  employee,
-  customer,
-  none,
-}
+enum UserRole { owner, employee, customer, none }
 
 class CurrentUser {
   final String username;
@@ -77,6 +72,30 @@ class CurrentUser {
       permissions: permsList,
     );
   }
+
+  /// Serializes the profile exactly as [fromJson] expects it so the last
+  /// verified identity can be cached locally for offline startup.
+  Map<String, dynamic> toJson() => {
+    'username': username,
+    'first_name': firstName,
+    'last_name': lastName,
+    'email': email,
+    'is_superuser': isSuperuser,
+    'is_staff': isStaff,
+    'is_owner': isOwner,
+    'is_employee': isEmployee,
+    'is_customer': isCustomer,
+    'role': switch (role) {
+      UserRole.owner => 'OWNER',
+      UserRole.employee => 'EMPLOYEE',
+      UserRole.customer => 'CUSTOMER',
+      UserRole.none => 'NONE',
+    },
+    'customer_id': customerId,
+    'customer_code': customerCode,
+    'customer_name_ar': customerNameAr,
+    'permissions': permissions,
+  };
 
   String get displayName {
     if (firstName.isNotEmpty || lastName.isNotEmpty) {

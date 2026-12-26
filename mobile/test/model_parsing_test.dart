@@ -86,9 +86,27 @@ void main() {
         'planned_quantity_base': '1000.000000000000',
         'source_location_id': 3,
         'operations': [
-          {'id': 1, 'sequence': 10, 'name': 'طباعة الورق', 'status': 'COMPLETED', 'is_optional': false},
-          {'id': 2, 'sequence': 20, 'name': 'تقطيع وتجعيد', 'status': 'IN_PROGRESS', 'is_optional': false},
-          {'id': 3, 'sequence': 30, 'name': 'تركيب القاع', 'status': 'PENDING', 'is_optional': true},
+          {
+            'id': 1,
+            'sequence': 10,
+            'name': 'طباعة الورق',
+            'status': 'COMPLETED',
+            'is_optional': false,
+          },
+          {
+            'id': 2,
+            'sequence': 20,
+            'name': 'تقطيع وتجعيد',
+            'status': 'IN_PROGRESS',
+            'is_optional': false,
+          },
+          {
+            'id': 3,
+            'sequence': 30,
+            'name': 'تركيب القاع',
+            'status': 'PENDING',
+            'is_optional': true,
+          },
         ],
         'materials': [
           {
@@ -102,7 +120,7 @@ void main() {
             'remaining_base': '150.000000000000',
             'available_at_source_base': '2000.000000000000',
             'shortage_base': '0.000000000000',
-          }
+          },
         ],
         'results': [
           {
@@ -112,7 +130,7 @@ void main() {
             'unit': 'كرتونة',
             'posted_at': '2026-10-24T10:00:00Z',
             'reversed': false,
-          }
+          },
         ],
         'counters': [
           {
@@ -125,7 +143,7 @@ void main() {
             'rejected_quantity': '10.000000000000',
             'started_at': '2026-10-24T08:00:00Z',
             'ended_at': '2026-10-24T12:00:00Z',
-          }
+          },
         ],
         'material_waste': [
           {
@@ -135,13 +153,14 @@ void main() {
             'quantity_base': '12.500000000000',
             'posted_at': '2026-10-24T10:05:00Z',
             'reversed': false,
-          }
+          },
         ],
       };
 
       final order = EmployeeProductionOrder.fromJson(orderJson);
       expect(order.id, 101);
       expect(order.orderNumber, 'ORD-2026-101');
+      expect(order.productionLine, 'paper-cups');
       expect(order.plannedUnitId, 4);
       expect(order.isInProgress, isTrue);
       expect(order.operations.length, 3);
@@ -162,42 +181,59 @@ void main() {
       expect(order.materialWaste.first.quantityBase, '12.500000000000');
     });
 
-    test('OwnerDashboardSummary parses KPI cards and non-accounting status', () {
-      final dashJson = {
-        'period': {'start_date': '2026-10-01', 'end_date': '2026-10-25'},
-        'sales': {
-          'net_sales_value': '150000.00',
-          'orders_total': 18,
-        },
-        'purchases': {
-          'net_purchases_value': '80000.00',
-          'receipts_count': 10,
-        },
-        'inventory': {
-          'low_stock_items': [{'sku': 'RAW-01', 'name': 'ورق'}],
-        },
-        'production': {},
-        'costing': {},
-        'profit_loss': {
-          'gross_profit': '45000.00',
-          'operating_expenses_total': '20000.00',
-          'monthly_result': '25000.00',
-          'closing_accumulated_loss': '0.00',
-        },
-        'data_quality': ['ACCOUNTING_UNAVAILABLE'],
-        'accounting_available': false,
-        'accounting_note': 'Shared accounting is not implemented.',
+    test('EmployeeProductionOrder treats missing and null production line as empty', () {
+      final base = <String, dynamic>{
+        'id': 1,
+        'order_number': 'ORD-1',
+        'status': 'IN_PROGRESS',
+        'planned_quantity': '1',
       };
-
-      final summary = OwnerDashboardSummary.fromJson(dashJson);
-      expect(summary.netSalesValue, '150000.00');
-      expect(summary.totalSalesOrders, '18');
-      expect(summary.netPurchasesValue, '80000.00');
-      expect(summary.lowStockCount, 1);
-      expect(summary.grossProfit, '45000.00');
-      expect(summary.monthlyResult, '25000.00');
-      expect(summary.accountingAvailable, isFalse);
+      expect(EmployeeProductionOrder.fromJson(base).productionLine, '');
+      expect(
+        EmployeeProductionOrder.fromJson({...base, 'production_line': null})
+            .productionLine,
+        '',
+      );
     });
+
+    test(
+      'OwnerDashboardSummary parses KPI cards and non-accounting status',
+      () {
+        final dashJson = {
+          'period': {'start_date': '2026-10-01', 'end_date': '2026-10-25'},
+          'sales': {'net_sales_value': '150000.00', 'orders_total': 18},
+          'purchases': {
+            'net_purchases_value': '80000.00',
+            'receipts_count': 10,
+          },
+          'inventory': {
+            'low_stock_items': [
+              {'sku': 'RAW-01', 'name': 'ورق'},
+            ],
+          },
+          'production': {},
+          'costing': {},
+          'profit_loss': {
+            'gross_profit': '45000.00',
+            'operating_expenses_total': '20000.00',
+            'monthly_result': '25000.00',
+            'closing_accumulated_loss': '0.00',
+          },
+          'data_quality': ['ACCOUNTING_UNAVAILABLE'],
+          'accounting_available': false,
+          'accounting_note': 'Shared accounting is not implemented.',
+        };
+
+        final summary = OwnerDashboardSummary.fromJson(dashJson);
+        expect(summary.netSalesValue, '150000.00');
+        expect(summary.totalSalesOrders, '18');
+        expect(summary.netPurchasesValue, '80000.00');
+        expect(summary.lowStockCount, 1);
+        expect(summary.grossProfit, '45000.00');
+        expect(summary.monthlyResult, '25000.00');
+        expect(summary.accountingAvailable, isFalse);
+      },
+    );
 
     test('Customer models parse products, prices, and orders', () {
       final prodJson = {
@@ -211,7 +247,13 @@ void main() {
           'unit': {'id': 8, 'name_ar': 'كرتونة'},
         },
         'units': [
-          {'id': 8, 'code': 'كرتونة', 'name_ar': 'كرتونة', 'is_base': true, 'factor': '1.0'},
+          {
+            'id': 8,
+            'code': 'كرتونة',
+            'name_ar': 'كرتونة',
+            'is_base': true,
+            'factor': '1.0',
+          },
           {'id': 9, 'code': 'قطعة', 'name_ar': 'قطعة', 'factor': '12.0'},
         ],
       };
@@ -287,8 +329,7 @@ void main() {
         'materials_total': '80.00',
         'labor_total': '10.00',
         'electricity_total': '5.00',
-        'water_total': '2.00',
-        'other_industrial_total': '3.00',
+        'other_industrial_total': '5.00',
         'total_production_cost': '100.00',
         'is_complete': true,
         'review_required': false,
@@ -297,6 +338,8 @@ void main() {
       });
       expect(period.materialsTotal, '80.00');
       expect(period.laborTotal, '10.00');
+      expect(period.electricityTotal, '5.00');
+      expect(period.otherIndustrialTotal, '5.00');
       expect(period.totalProductionCost, '100.00');
       expect(period.entryCount, 4);
 
@@ -317,6 +360,96 @@ void main() {
       expect(stock.category, 'مواد خام');
       expect(stock.balance, '125.500000000000');
       expect(stock.baseUnit, 'كجم');
+    });
+
+    test('water_total key is gone from the costing period payload', () {
+      // The category was removed from the ERP entirely; absence is the rule.
+      final period = OwnerCostingPeriodItem.fromJson({
+        'id': 9,
+        'year': 2026,
+        'month': 8,
+        'status': 'DRAFT',
+        'labor_total': '10.00',
+        'electricity_total': '5.00',
+        'other_industrial_total': '5.00',
+      });
+      expect(period.otherIndustrialTotal, '5.00');
+    });
+
+    test('owner factory profile parses the wrapped payload', () {
+      final missing = OwnerFactoryProfile.fromJson({
+        'exists': false,
+        'profile': null,
+      });
+      expect(missing.exists, isFalse);
+
+      final profile = OwnerFactoryProfile.fromJson({
+        'exists': true,
+        'profile': {
+          'id': 1,
+          'owner_full_name': 'مصطفى محمد',
+          'factory_name': 'مصنع الأكواب الورقية',
+          'factory_address': 'المنطقة الصناعية، قطعة 15',
+          'phone': '01234567890',
+          'whatsapp': '',
+          'whatsapp_same_as_phone': true,
+          'updated_at': '2026-10-28T10:00:00Z',
+        },
+      });
+      expect(profile.exists, isTrue);
+      expect(profile.ownerFullName, 'مصطفى محمد');
+      expect(profile.factoryName, 'مصنع الأكواب الورقية');
+      expect(profile.whatsappSameAsPhone, isTrue);
+    });
+
+    test('owner employee item parses operational info only', () {
+      final employee = OwnerEmployeeItem.fromJson({
+        'id': 4,
+        'username': 'emp1',
+        'full_name': 'أحمد موظف',
+        'phone': '01111111111',
+        'whatsapp': '',
+        'job_title': 'مشغل خط',
+        'employment_status': 'ACTIVE',
+        'account_active': true,
+      });
+      expect(employee.fullName, 'أحمد موظف');
+      expect(employee.jobTitle, 'مشغل خط');
+      expect(employee.accountActive, isTrue);
+    });
+
+    test('customer profile parses whatsapp normalization flag', () {
+      final profile = CustomerProfile.fromJson({
+        'code': 'C1',
+        'name_ar': 'عميل',
+        'phone': '01000000000',
+        'whatsapp': '',
+        'whatsapp_same_as_phone': true,
+        'active': true,
+      });
+      expect(profile.whatsappSameAsPhone, isTrue);
+      expect(profile.whatsapp, '');
+    });
+
+    test('customer delivery location parses structured address fields', () {
+      final location = CustomerDeliveryLocation.fromJson({
+        'id': 2,
+        'name': 'فرع وسط البلد',
+        'governorate': 'القاهرة',
+        'district': 'وسط البلد',
+        'street_building': 'شارع طلعت حرب، مبنى 12',
+        'delivery_phone': '01000000001',
+        'notes': 'الاستلام من الدور الثاني',
+        'active': true,
+      });
+      expect(location.name, 'فرع وسط البلد');
+      expect(location.governorate, 'القاهرة');
+      expect(location.streetBuilding, 'شارع طلعت حرب، مبنى 12');
+      expect(location.active, isTrue);
+
+      final created = location.toCreateJson();
+      expect(created['street_building'], 'شارع طلعت حرب، مبنى 12');
+      expect(created.containsKey('id'), isFalse);
     });
   });
 }

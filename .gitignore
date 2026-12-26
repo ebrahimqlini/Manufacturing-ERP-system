@@ -1,26 +1,71 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-build/
-dist/
-
-# Django
-*.log
-local_settings.py
-db.sqlite3
-media/
-staticfiles/
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
 
 # Secrets and local configuration
 .env
 .env.*
 !.env.example
+**/*.pem
+**/*.key
+**/*.jks
+**/*.keystore
+**/*.p12
+**/key.properties
 
-# Editors and operating systems
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
+# Databases, backups, and local runtime data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.mfb
+data/
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+*.symbols
+*.map
+
+# Android build state
+**/.gradle/
+**/.kotlin/
+android/local.properties
+**/GeneratedPluginRegistrant.java
+
+# iOS/macOS ephemeral state
+**/ephemeral/
+**/Flutter/ephemeral/
+**/Podfile.lock
+
+# Generated or machine-specific logs
+*.log
+*.pid
+**/analyze_output.txt
+**/test_output*.txt
+**/test_result*.txt
+**/repo_test*.txt
+**/verify*.txt

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../services/api_client.dart';
@@ -15,7 +17,6 @@ class FinishedReceiptScreen extends StatefulWidget {
 class _FinishedReceiptScreenState extends State<FinishedReceiptScreen> {
   final _formKey = GlobalKey<FormState>();
   final _quantityController = TextEditingController();
-  final _refController = TextEditingController();
 
   List<EmployeeProductionOrder> _orders = [];
   List<StorageLocationItem> _locations = [];
@@ -30,15 +31,12 @@ class _FinishedReceiptScreenState extends State<FinishedReceiptScreen> {
   @override
   void initState() {
     super.initState();
-    _refController.text =
-        'FG-REC-${DateTime.now().millisecondsSinceEpoch.toString().substring(6)}';
     _loadData();
   }
 
   @override
   void dispose() {
     _quantityController.dispose();
-    _refController.dispose();
     super.dispose();
   }
 
@@ -94,21 +92,18 @@ class _FinishedReceiptScreenState extends State<FinishedReceiptScreen> {
     final service = Provider.of<EmployeeService>(context, listen: false);
 
     try {
-      final res = await service.receiveFinishedGoods(
+      await service.receiveFinishedGoods(
         orderId: order.id,
         quantity: _quantityController.text.trim(),
         unitId: order.plannedUnitId,
         locationId: location.id,
-        reference: _refController.text.trim(),
       );
       if (!mounted) return;
       setState(() {
-        _message = '${context.tr('success')}: ${res['reference']}';
+        _message = context.tr('success');
         _isError = false;
       });
       _quantityController.clear();
-      _refController.text =
-          'FG-REC-${DateTime.now().millisecondsSinceEpoch.toString().substring(6)}';
       await _loadData();
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -146,16 +141,23 @@ class _FinishedReceiptScreenState extends State<FinishedReceiptScreen> {
                     margin: const EdgeInsets.only(bottom: 16),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: _isError ? Colors.red.shade50 : Colors.green.shade50,
+                      color: _isError
+                          ? context.appColors.errorContainer
+                          : context.appColors.successContainer,
                       border: Border.all(
-                        color: _isError ? Colors.red.shade300 : Colors.green.shade300,
+                        color: (_isError
+                                ? context.appColors.error
+                                : context.appColors.success)
+                            .withValues(alpha: 0.4),
                       ),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       _message!,
                       style: TextStyle(
-                        color: _isError ? Colors.red.shade800 : Colors.green.shade800,
+                        color: _isError
+                            ? context.appColors.onErrorContainer
+                            : context.appColors.onSuccessContainer,
                       ),
                     ),
                   ),
@@ -207,7 +209,10 @@ class _FinishedReceiptScreenState extends State<FinishedReceiptScreen> {
                             const SizedBox(height: 12),
                             TextFormField(
                               controller: _quantityController,
-                              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
                               decoration: InputDecoration(
                                 labelText: context.tr('goodQuantity'),
                                 suffixText: _selectedOrder?.unit,
@@ -253,19 +258,12 @@ class _FinishedReceiptScreenState extends State<FinishedReceiptScreen> {
                                   ? context.tr('requiredField')
                                   : null,
                             ),
-                            const SizedBox(height: 12),
-                            TextFormField(
-                              controller: _refController,
-                              decoration: InputDecoration(labelText: context.tr('reference')),
-                              validator: (v) => (v == null || v.trim().isEmpty)
-                                  ? context.tr('requiredField')
-                                  : null,
-                            ),
                             const SizedBox(height: 20),
                             ElevatedButton.icon(
                               icon: const Icon(Icons.check),
                               label: Text(context.tr('receiveFinished')),
-                              onPressed: (_isLoading ||
+                              onPressed:
+                                  (_isLoading ||
                                       _selectedOrder == null ||
                                       _selectedLocation == null)
                                   ? null

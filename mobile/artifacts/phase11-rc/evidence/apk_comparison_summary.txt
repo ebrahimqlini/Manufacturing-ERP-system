@@ -1,0 +1,34 @@
+wrote mobile/artifacts/phase11-rc/evidence/apk_comparison.json (555446 bytes)
+original: size=69610922 sha256=a3903cfe39d601887bde0d1901129e9e2da56096ea3bb87efc5fe515bcf2204d entries=601 categories={'android_resources': 485, 'baseline_profiles': 2, 'dex': 2, 'flutter_assets': 8, 'manifest': 1, 'meta_inf': 74, 'native_libraries': 12, 'other': 17}
+  classes.dex: sha256=3d0d717c465d76fe4cf393339fa0118b67b0c0032a8803a98e9203d547c72ffe classes=6955 methods=57895 strings=51145
+  classes2.dex: sha256=5568b3dfc64a023f951c0da26a96ae4106da81365da1c065d7f8b304174aea0a classes=6286 methods=60106 strings=45006
+  embedded config needles missing: ['PRAGMA user_version = 23', 'ALTER TABLE production_orders ADD COLUMN production_line']
+phase9: size=69660418 sha256=2b1170315e10a05e44601630cff0eda811635569d9cc2a9ca71a5f585893b20c entries=601 categories={'android_resources': 485, 'baseline_profiles': 2, 'dex': 2, 'flutter_assets': 8, 'manifest': 1, 'meta_inf': 74, 'native_libraries': 12, 'other': 17}
+  classes.dex: sha256=8f60067f8c973f97d5b7573801941ff1a6521488ce246656175563a5668bab60 classes=6981 methods=58001 strings=51391
+  classes2.dex: sha256=d125d34666ad3a6f6421eb706d9802b843bbc99a372484eee9b20165f9e0ec75 classes=6286 methods=60107 strings=45008
+  embedded config needles missing: []
+phase11: size=69660414 sha256=654ea6cb7fcf7077fe5e31b10849d3a400a3050492ceaff2d78421d050293a2e entries=601 categories={'android_resources': 485, 'baseline_profiles': 2, 'dex': 2, 'flutter_assets': 8, 'manifest': 1, 'meta_inf': 74, 'native_libraries': 12, 'other': 17}
+  classes.dex: sha256=8f60067f8c973f97d5b7573801941ff1a6521488ce246656175563a5668bab60 classes=6981 methods=58001 strings=51391
+  classes2.dex: sha256=d125d34666ad3a6f6421eb706d9802b843bbc99a372484eee9b20165f9e0ec75 classes=6286 methods=60107 strings=45008
+  embedded config needles missing: []
+phase9_to_phase11: added=0 removed=0 changed=1 unchanged=600
+  changed manifest: AndroidManifest.xml (13360 -> 13360)
+original_to_phase11: added=0 removed=0 changed=9 unchanged=592
+  changed manifest: AndroidManifest.xml (13360 -> 13360)
+  changed baseline_profiles: assets/dexopt/baseline.prof (1367 -> 1364)
+  changed baseline_profiles: assets/dexopt/baseline.profm (153 -> 153)
+  changed flutter_assets: assets/flutter_assets/NOTICES.Z (102013 -> 102143)
+  changed dex: classes.dex (7888636 -> 7915464)
+  changed dex: classes2.dex (8276944 -> 8277188)
+  changed native_libraries: lib/arm64-v8a/libapp.so (9241480 -> 9241480)
+  changed native_libraries: lib/armeabi-v7a/libapp.so (10207816 -> 10240584)
+  changed native_libraries: lib/x86_64/libapp.so (9503624 -> 9503624)
+original_to_phase9: added=0 removed=0 changed=8 unchanged=593
+  changed baseline_profiles: assets/dexopt/baseline.prof (1367 -> 1364)
+  changed baseline_profiles: assets/dexopt/baseline.profm (153 -> 153)
+  changed flutter_assets: assets/flutter_assets/NOTICES.Z (102013 -> 102143)
+  changed dex: classes.dex (7888636 -> 7915464)
+  changed dex: classes2.dex (8276944 -> 8277188)
+  changed native_libraries: lib/arm64-v8a/libapp.so (9241480 -> 9241480)
+  changed native_libraries: lib/armeabi-v7a/libapp.so (10207816 -> 10240584)
+  changed native_libraries: lib/x86_64/libapp.so (9503624 -> 9503624)

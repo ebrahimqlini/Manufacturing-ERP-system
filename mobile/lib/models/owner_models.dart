@@ -54,10 +54,12 @@ class OwnerDashboardSummary {
       financialIntegrity: integrity,
       lowStockAlerts: lowStockAlerts,
       dataQuality: json['data_quality'] as List? ?? [],
-      accountingAvailable: integrity['accounting_available'] as bool? ??
+      accountingAvailable:
+          integrity['accounting_available'] as bool? ??
           json['accounting_available'] as bool? ??
           false,
-      accountingNote: integrity['note'] as String? ??
+      accountingNote:
+          integrity['note'] as String? ??
           json['accounting_note'] as String? ??
           '',
     );
@@ -68,8 +70,7 @@ class OwnerDashboardSummary {
       sales['net_sales_value']?.toString() ??
       '0.00';
 
-  String get totalSalesOrders =>
-      sales['orders_total']?.toString() ?? '0';
+  String get totalSalesOrders => sales['orders_total']?.toString() ?? '0';
 
   String get netPurchasesValue =>
       purchases['net_received_value']?.toString() ??
@@ -109,7 +110,6 @@ class OwnerCostingPeriodItem {
   final String materialsTotal;
   final String laborTotal;
   final String electricityTotal;
-  final String waterTotal;
   final String otherIndustrialTotal;
   final bool isComplete;
   final bool reviewRequired;
@@ -125,7 +125,6 @@ class OwnerCostingPeriodItem {
     required this.materialsTotal,
     required this.laborTotal,
     required this.electricityTotal,
-    required this.waterTotal,
     required this.otherIndustrialTotal,
     required this.isComplete,
     required this.reviewRequired,
@@ -145,21 +144,92 @@ class OwnerCostingPeriodItem {
       month: json['month'] as int? ?? 0,
       status: json['status'] as String? ?? '',
       totalProductionCost: json['total_production_cost']?.toString() ?? '0.00',
-      materialsTotal: json['materials_total']?.toString() ??
+      materialsTotal:
+          json['materials_total']?.toString() ??
           json['actual_material_cost']?.toString() ??
           '0.00',
-      laborTotal: json['labor_total']?.toString() ??
+      laborTotal:
+          json['labor_total']?.toString() ??
           json['total_labor_expense']?.toString() ??
           '0.00',
-      electricityTotal: json['electricity_total']?.toString() ??
+      electricityTotal:
+          json['electricity_total']?.toString() ??
           json['total_electricity_expense']?.toString() ??
           '0.00',
-      waterTotal: json['water_total']?.toString() ?? '0.00',
-      otherIndustrialTotal: json['other_industrial_total']?.toString() ?? '0.00',
+      otherIndustrialTotal:
+          json['other_industrial_total']?.toString() ?? '0.00',
       isComplete: json['is_complete'] as bool? ?? false,
       reviewRequired: json['review_required'] as bool? ?? false,
       entryCount: json['entry_count'] as int? ?? 0,
       missingDataNotes: notesList,
+    );
+  }
+}
+
+class OwnerFactoryProfile {
+  final bool exists;
+  final String ownerFullName;
+  final String factoryName;
+  final String factoryAddress;
+  final String phone;
+  final String whatsapp;
+  final bool whatsappSameAsPhone;
+
+  const OwnerFactoryProfile({
+    required this.exists,
+    required this.ownerFullName,
+    required this.factoryName,
+    required this.factoryAddress,
+    required this.phone,
+    required this.whatsapp,
+    required this.whatsappSameAsPhone,
+  });
+
+  factory OwnerFactoryProfile.fromJson(Map<String, dynamic> json) {
+    final profile = json['profile'] as Map<String, dynamic>?;
+    return OwnerFactoryProfile(
+      exists: json['exists'] as bool? ?? false,
+      ownerFullName: profile?['owner_full_name'] as String? ?? '',
+      factoryName: profile?['factory_name'] as String? ?? '',
+      factoryAddress: profile?['factory_address'] as String? ?? '',
+      phone: profile?['phone'] as String? ?? '',
+      whatsapp: profile?['whatsapp'] as String? ?? '',
+      whatsappSameAsPhone: profile?['whatsapp_same_as_phone'] as bool? ?? true,
+    );
+  }
+}
+
+class OwnerEmployeeItem {
+  final int id;
+  final String username;
+  final String fullName;
+  final String phone;
+  final String whatsapp;
+  final String jobTitle;
+  final String employmentStatus;
+  final bool accountActive;
+
+  const OwnerEmployeeItem({
+    required this.id,
+    required this.username,
+    required this.fullName,
+    required this.phone,
+    required this.whatsapp,
+    required this.jobTitle,
+    required this.employmentStatus,
+    required this.accountActive,
+  });
+
+  factory OwnerEmployeeItem.fromJson(Map<String, dynamic> json) {
+    return OwnerEmployeeItem(
+      id: json['id'] as int? ?? 0,
+      username: json['username'] as String? ?? '',
+      fullName: json['full_name'] as String? ?? '',
+      phone: json['phone'] as String? ?? '',
+      whatsapp: json['whatsapp'] as String? ?? '',
+      jobTitle: json['job_title'] as String? ?? '',
+      employmentStatus: json['employment_status'] as String? ?? 'ACTIVE',
+      accountActive: json['account_active'] as bool? ?? false,
     );
   }
 }
@@ -188,19 +258,18 @@ class OwnerStockRowItem {
   factory OwnerStockRowItem.fromJson(Map<String, dynamic> json) {
     return OwnerStockRowItem(
       productId: json['product_id'] as int? ?? 0,
-      productSku: json['sku'] as String? ?? json['product_sku'] as String? ?? '',
-      productName: json['name_ar'] as String? ??
-          json['product_name'] as String? ??
-          '',
-      category: json['category_name'] as String? ??
-          json['category'] as String? ??
-          '',
-      balance: json['quantity_base']?.toString() ??
+      productSku:
+          json['sku'] as String? ?? json['product_sku'] as String? ?? '',
+      productName:
+          json['name_ar'] as String? ?? json['product_name'] as String? ?? '',
+      category:
+          json['category_name'] as String? ?? json['category'] as String? ?? '',
+      balance:
+          json['quantity_base']?.toString() ??
           json['balance']?.toString() ??
           '0',
-      baseUnit: json['base_uom'] as String? ??
-          json['base_unit'] as String? ??
-          '',
+      baseUnit:
+          json['base_uom'] as String? ?? json['base_unit'] as String? ?? '',
       lowStockThreshold: json['low_stock_threshold']?.toString() ?? '0',
       belowThreshold: json['below_threshold'] as bool? ?? false,
     );

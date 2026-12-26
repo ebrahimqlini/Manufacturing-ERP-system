@@ -14,7 +14,10 @@ void main() {
       expect(l10n.translate('roleEmployee'), 'فريق العمليات التشغيلية');
       expect(l10n.translate('productionOrders'), 'أوامر الإنتاج');
       expect(l10n.translate('materialWaste'), 'هالك المواد الخام المقاس');
-      expect(l10n.translate('confirmZeroWaste'), 'تأكيد عدم وجود هالك خامات (صفر)');
+      expect(
+        l10n.translate('confirmZeroWaste'),
+        'تأكيد عدم وجود هالك خامات (صفر)',
+      );
     });
 
     test('English localization provides LTR flag and translated keys', () {
@@ -27,7 +30,10 @@ void main() {
       expect(l10n.translate('roleEmployee'), 'Operational Staff');
       expect(l10n.translate('productionOrders'), 'Production Orders');
       expect(l10n.translate('materialWaste'), 'Measured Material Waste');
-      expect(l10n.translate('confirmZeroWaste'), 'Confirm Zero Raw Material Waste');
+      expect(
+        l10n.translate('confirmZeroWaste'),
+        'Confirm Zero Raw Material Waste',
+      );
     });
 
     test('Fallback to key for missing translations', () {

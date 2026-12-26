@@ -1,0 +1,127 @@
+original classes.dex: sha256=3d0d717c465d76fe4cf393339fa0118b67b0c0032a8803a98e9203d547c72ffe classes=6955 methods=48513 header={'magic': "'dex\\n037\\0'", 'checksum': '061c5503', 'signature': 'c83f...b795', 'file_size': '7888636', 'string_ids_size': '51145', 'type_ids_size': '8539', 'proto_ids_size': '13583', 'field_ids_size': '25084', 'method_ids_size': '57895', 'class_defs_size': '6955'}
+original classes2.dex: sha256=5568b3dfc64a023f951c0da26a96ae4106da81365da1c065d7f8b304174aea0a classes=6286 methods=53401 header={'magic': "'dex\\n037\\0'", 'checksum': '2cc4cc69', 'signature': '92b9...cfe0', 'file_size': '8276944', 'string_ids_size': '45006', 'type_ids_size': '7362', 'proto_ids_size': '15073', 'field_ids_size': '14121', 'method_ids_size': '60106', 'class_defs_size': '6286'}
+phase9 classes.dex: sha256=8f60067f8c973f97d5b7573801941ff1a6521488ce246656175563a5668bab60 classes=6981 methods=48592 header={'magic': "'dex\\n037\\0'", 'checksum': 'cf83b87d', 'signature': '7b59...0d92', 'file_size': '7915464', 'string_ids_size': '51391', 'type_ids_size': '8577', 'proto_ids_size': '13611', 'field_ids_size': '25166', 'method_ids_size': '58001', 'class_defs_size': '6981'}
+phase9 classes2.dex: sha256=d125d34666ad3a6f6421eb706d9802b843bbc99a372484eee9b20165f9e0ec75 classes=6286 methods=53401 header={'magic': "'dex\\n037\\0'", 'checksum': '6f86eb3a', 'signature': '3d8d...923c', 'file_size': '8277188', 'string_ids_size': '45008', 'type_ids_size': '7363', 'proto_ids_size': '15073', 'field_ids_size': '14121', 'method_ids_size': '60107', 'class_defs_size': '6286'}
+phase11 classes.dex: sha256=8f60067f8c973f97d5b7573801941ff1a6521488ce246656175563a5668bab60 classes=6981 methods=48592 header={'magic': "'dex\\n037\\0'", 'checksum': 'cf83b87d', 'signature': '7b59...0d92', 'file_size': '7915464', 'string_ids_size': '51391', 'type_ids_size': '8577', 'proto_ids_size': '13611', 'field_ids_size': '25166', 'method_ids_size': '58001', 'class_defs_size': '6981'}
+phase11 classes2.dex: sha256=d125d34666ad3a6f6421eb706d9802b843bbc99a372484eee9b20165f9e0ec75 classes=6286 methods=53401 header={'magic': "'dex\\n037\\0'", 'checksum': '6f86eb3a', 'signature': '3d8d...923c', 'file_size': '8277188', 'string_ids_size': '45008', 'type_ids_size': '7363', 'proto_ids_size': '15073', 'field_ids_size': '14121', 'method_ids_size': '60107', 'class_defs_size': '6286'}
+
+=== phase9 -> phase11 classes.dex
+classes add 0 remove 0
+methods add 0 remove 0
+
+=== phase9 -> phase11 classes2.dex
+classes add 0 remove 0
+methods add 0 remove 0
+
+=== original -> phase11 classes.dex
+classes add 26 remove 0
+  +C Lcom/baseflow/permissionhandler/AppSettingsManager$OpenAppSettingsSuccessCallback;
+  +C Lcom/baseflow/permissionhandler/AppSettingsManager;
+  +C Lcom/baseflow/permissionhandler/ErrorCallback;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda0;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda1;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda2;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda3;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda4;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda5;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda6;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda7;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda8;
+  +C Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;
+  +C Lcom/baseflow/permissionhandler/PermissionConstants$PermissionGroup;
+  +C Lcom/baseflow/permissionhandler/PermissionConstants$PermissionStatus;
+  +C Lcom/baseflow/permissionhandler/PermissionConstants$ServiceStatus;
+  +C Lcom/baseflow/permissionhandler/PermissionConstants;
+  +C Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;
+  +C Lcom/baseflow/permissionhandler/PermissionManager$CheckPermissionsSuccessCallback;
+  +C Lcom/baseflow/permissionhandler/PermissionManager$RequestPermissionsSuccessCallback;
+  +C Lcom/baseflow/permissionhandler/PermissionManager$ShouldShowRequestPermissionRationaleSuccessCallback;
+  +C Lcom/baseflow/permissionhandler/PermissionManager;
+  +C Lcom/baseflow/permissionhandler/PermissionUtils;
+  +C Lcom/baseflow/permissionhandler/R;
+  +C Lcom/baseflow/permissionhandler/ServiceManager$SuccessCallback;
+  +C Lcom/baseflow/permissionhandler/ServiceManager;
+methods add 79 remove 0
+  +M (Lcom/baseflow/permissionhandler/AppSettingsManager$OpenAppSettingsSuccessCallback;, onSuccess, (Z)V)
+  +M (Lcom/baseflow/permissionhandler/AppSettingsManager;, <init>, ()V)
+  +M (Lcom/baseflow/permissionhandler/AppSettingsManager;, openAppSettings, (Landroid/content/Context;Lcom/baseflow/permissionhandler/AppSettingsManager$OpenAppSettingsSuccessCallback;Lcom/baseflow/permissionhandler/ErrorCallback;)V)
+  +M (Lcom/baseflow/permissionhandler/ErrorCallback;, onError, (Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda0;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda0;, onSuccess, (I)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda1;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda1;, onError, (Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda2;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda2;, onSuccess, (I)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda3;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda3;, onSuccess, (Ljava/util/Map;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda4;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda4;, onError, (Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda5;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda5;, onSuccess, (Z)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda6;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda6;, onError, (Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda7;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda7;, onSuccess, (Z)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda8;, <init>, (Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl$$ExternalSyntheticLambda8;, onError, (Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;, <init>, (Landroid/content/Context;Lcom/baseflow/permissionhandler/AppSettingsManager;Lcom/baseflow/permissionhandler/PermissionManager;Lcom/baseflow/permissionhandler/ServiceManager;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;, lambda$onMethodCall$0, (Lio/flutter/plugin/common/MethodChannel$Result;Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;, lambda$onMethodCall$1, (Lio/flutter/plugin/common/MethodChannel$Result;Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;, lambda$onMethodCall$2, (Lio/flutter/plugin/common/MethodChannel$Result;Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;, lambda$onMethodCall$3, (Lio/flutter/plugin/common/MethodChannel$Result;Ljava/lang/String;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/MethodCallHandlerImpl;, onMethodCall, (Lio/flutter/plugin/common/MethodCall;Lio/flutter/plugin/common/MethodChannel$Result;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionConstants;, <init>, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, <init>, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, deregisterListeners, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, onAttachedToActivity, (Lio/flutter/embedding/engine/plugins/activity/ActivityPluginBinding;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, onAttachedToEngine, (Lio/flutter/embedding/engine/plugins/FlutterPlugin$FlutterPluginBinding;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, onDetachedFromActivity, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, onDetachedFromActivityForConfigChanges, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, onDetachedFromEngine, (Lio/flutter/embedding/engine/plugins/FlutterPlugin$FlutterPluginBinding;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, onReattachedToActivityForConfigChanges, (Lio/flutter/embedding/engine/plugins/activity/ActivityPluginBinding;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, registerListeners, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, startListening, (Landroid/content/Context;Lio/flutter/plugin/common/BinaryMessenger;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, startListeningToActivity, (Landroid/app/Activity;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, stopListening, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionHandlerPlugin;, stopListeningToActivity, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager$CheckPermissionsSuccessCallback;, onSuccess, (I)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager$RequestPermissionsSuccessCallback;, onSuccess, (Ljava/util/Map;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager$ShouldShowRequestPermissionRationaleSuccessCallback;, onSuccess, (Z)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, <init>, (Landroid/content/Context;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, checkBluetoothPermissionStatus, ()I)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, checkNotificationPermissionStatus, ()I)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, checkPermissionStatus, (ILcom/baseflow/permissionhandler/PermissionManager$CheckPermissionsSuccessCallback;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, determinePermissionStatus, (I)I)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, isValidManifestForCalendarFullAccess, ()Z)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, launchSpecialPermission, (Ljava/lang/String;I)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, onActivityResult, (IILandroid/content/Intent;)Z)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, onRequestPermissionsResult, (I[Ljava/lang/String;[I)Z)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, requestPermissions, (Ljava/util/List;Lcom/baseflow/permissionhandler/PermissionManager$RequestPermissionsSuccessCallback;Lcom/baseflow/permissionhandler/ErrorCallback;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, setActivity, (Landroid/app/Activity;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionManager;, shouldShowRequestPermissionRationale, (ILcom/baseflow/permissionhandler/PermissionManager$ShouldShowRequestPermissionRationaleSuccessCallback;Lcom/baseflow/permissionhandler/ErrorCallback;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, <init>, ()V)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, determineBluetoothPermission, (Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, determineDeniedVariant, (Landroid/app/Activity;Ljava/lang/String;)I)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, getManifestNames, (Landroid/content/Context;I)Ljava/util/List;)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, getPackageInfo, (Landroid/content/Context;)Landroid/content/pm/PackageInfo;)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, hasPermissionInManifest, (Landroid/content/Context;Ljava/util/ArrayList;Ljava/lang/String;)Z)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, isNeverAskAgainSelected, (Landroid/app/Activity;Ljava/lang/String;)Z)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, parseManifestName, (Ljava/lang/String;)I)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, setPermissionDenied, (Landroid/content/Context;Ljava/lang/String;)V)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, strictestStatus, (Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/lang/Integer;)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, strictestStatus, (Ljava/util/Collection;)Ljava/lang/Integer;)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, toPermissionStatus, (Landroid/app/Activity;Ljava/lang/String;I)I)
+  +M (Lcom/baseflow/permissionhandler/PermissionUtils;, wasPermissionDeniedBefore, (Landroid/content/Context;Ljava/lang/String;)Z)
+  +M (Lcom/baseflow/permissionhandler/R;, <init>, ()V)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager$SuccessCallback;, onSuccess, (I)V)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, <init>, ()V)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, checkServiceStatus, (ILandroid/content/Context;Lcom/baseflow/permissionhandler/ServiceManager$SuccessCallback;Lcom/baseflow/permissionhandler/ErrorCallback;)V)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, getCallAppsList, (Landroid/content/pm/PackageManager;)Ljava/util/List;)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, isBluetoothServiceEnabled, (Landroid/content/Context;)Z)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, isLocationServiceEnablePreKitKat, (Landroid/content/Context;)Z)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, isLocationServiceEnabled, (Landroid/content/Context;)Z)
+  +M (Lcom/baseflow/permissionhandler/ServiceManager;, isLocationServiceEnabledKitKat, (Landroid/content/Context;)Z)
+
+=== original -> phase11 classes2.dex
+classes add 0 remove 0
+methods add 0 remove 0

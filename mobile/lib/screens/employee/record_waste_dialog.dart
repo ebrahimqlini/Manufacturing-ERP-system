@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../services/api_client.dart';
@@ -44,7 +45,9 @@ class _RecordWasteDialogState extends State<RecordWasteDialog> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate() || _selectedMaterialId == null) return;
+    if (!_formKey.currentState!.validate() || _selectedMaterialId == null) {
+      return;
+    }
 
     setState(() {
       _isLoading = true;
@@ -75,6 +78,7 @@ class _RecordWasteDialogState extends State<RecordWasteDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return AlertDialog(
       title: Text(context.tr('recordWaste')),
       content: SingleChildScrollView(
@@ -88,11 +92,19 @@ class _RecordWasteDialogState extends State<RecordWasteDialog> {
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.red.shade50,
-                    border: Border.all(color: Colors.red.shade300),
+                    color: colors.errorContainer,
+                    border: Border.all(
+                      color: colors.error.withValues(alpha: 0.4),
+                    ),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text(_error!, style: TextStyle(color: Colors.red.shade800, fontSize: 12)),
+                  child: Text(
+                    _error!,
+                    style: TextStyle(
+                      color: colors.onErrorContainer,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
               DropdownButtonFormField<int>(
                 initialValue: _selectedMaterialId,
@@ -114,7 +126,9 @@ class _RecordWasteDialogState extends State<RecordWasteDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _qtyBaseController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: context.tr('measuredBaseQuantity'),
                 ),
@@ -148,7 +162,14 @@ class _RecordWasteDialogState extends State<RecordWasteDialog> {
         ElevatedButton(
           onPressed: _isLoading ? null : _submit,
           child: _isLoading
-              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+              ? SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: colors.onPrimary,
+                  ),
+                )
               : Text(context.tr('submit')),
         ),
       ],

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../services/api_client.dart';
@@ -141,16 +143,23 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                     margin: const EdgeInsets.only(bottom: 16),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: _isError ? Colors.red.shade50 : Colors.green.shade50,
+                      color: _isError
+                          ? context.appColors.errorContainer
+                          : context.appColors.successContainer,
                       border: Border.all(
-                        color: _isError ? Colors.red.shade300 : Colors.green.shade300,
+                        color: (_isError
+                                ? context.appColors.error
+                                : context.appColors.success)
+                            .withValues(alpha: 0.4),
                       ),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       _message!,
                       style: TextStyle(
-                        color: _isError ? Colors.red.shade800 : Colors.green.shade800,
+                        color: _isError
+                            ? context.appColors.onErrorContainer
+                            : context.appColors.onSuccessContainer,
                       ),
                     ),
                   ),
@@ -194,7 +203,8 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                                 );
                                 setState(() {
                                   _selectedOrder = order;
-                                  _selectedRequirement = order.materials.isNotEmpty
+                                  _selectedRequirement =
+                                      order.materials.isNotEmpty
                                       ? order.materials.first
                                       : null;
                                 });
@@ -207,7 +217,8 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                             if (_selectedOrder != null &&
                                 _selectedOrder!.materials.isNotEmpty)
                               DropdownButtonFormField<int>(
-                                initialValue: _selectedRequirement?.requirementId,
+                                initialValue:
+                                    _selectedRequirement?.requirementId,
                                 isExpanded: true,
                                 decoration: InputDecoration(
                                   labelText: context.tr('selectRequirement'),
@@ -225,8 +236,11 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                                     .toList(),
                                 onChanged: (value) {
                                   setState(() {
-                                    _selectedRequirement = _selectedOrder!.materials
-                                        .firstWhere((r) => r.requirementId == value);
+                                    _selectedRequirement = _selectedOrder!
+                                        .materials
+                                        .firstWhere(
+                                          (r) => r.requirementId == value,
+                                        );
                                   });
                                 },
                                 validator: (value) => value == null
@@ -236,7 +250,9 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                             else
                               Text(
                                 context.tr('noData'),
-                                style: const TextStyle(color: Colors.orange),
+                                style: TextStyle(
+                                  color: context.appColors.warning,
+                                ),
                               ),
                             if (_selectedRequirement != null) ...[
                               const SizedBox(height: 8),
@@ -244,13 +260,21 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                                 '${context.tr('remainingBase')}: '
                                 '${_selectedRequirement!.remainingBase} '
                                 '${_selectedRequirement!.unit}',
-                                style: const TextStyle(fontSize: 12, color: Colors.grey),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
                               ),
                             ],
                             const SizedBox(height: 12),
                             TextFormField(
                               controller: _quantityController,
-                              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
                               decoration: InputDecoration(
                                 labelText: context.tr('quantity'),
                                 suffixText: _selectedRequirement?.unit,
@@ -269,7 +293,9 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                             const SizedBox(height: 12),
                             TextFormField(
                               controller: _refController,
-                              decoration: InputDecoration(labelText: context.tr('reference')),
+                              decoration: InputDecoration(
+                                labelText: context.tr('reference'),
+                              ),
                               validator: (v) => (v == null || v.trim().isEmpty)
                                   ? context.tr('requiredField')
                                   : null,
@@ -278,7 +304,8 @@ class _MaterialIssueScreenState extends State<MaterialIssueScreen> {
                             ElevatedButton.icon(
                               icon: const Icon(Icons.check),
                               label: Text(context.tr('submit')),
-                              onPressed: (_isLoading ||
+                              onPressed:
+                                  (_isLoading ||
                                       _selectedOrder == null ||
                                       _selectedRequirement == null)
                                   ? null

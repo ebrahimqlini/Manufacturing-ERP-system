@@ -10,7 +10,9 @@ class EmployeeService {
     final res = await _apiClient.get('/employee/production/orders/');
     if (res is List) {
       return res
-          .map((e) => EmployeeProductionOrder.fromJson(e as Map<String, dynamic>))
+          .map(
+            (e) => EmployeeProductionOrder.fromJson(e as Map<String, dynamic>),
+          )
           .toList();
     }
     return [];
@@ -35,9 +37,13 @@ class EmployeeService {
       'quantity': quantity,
       'unit_id': unitId,
       if (notes != null && notes.isNotEmpty) 'notes': notes,
-      if (submissionKey != null && submissionKey.isNotEmpty) 'submission_key': submissionKey,
+      if (submissionKey != null && submissionKey.isNotEmpty)
+        'submission_key': submissionKey,
     };
-    final res = await _apiClient.post('/employee/production/progress/', body: body);
+    final res = await _apiClient.post(
+      '/employee/production/progress/',
+      body: body,
+    );
     return res as Map<String, dynamic>;
   }
 
@@ -51,7 +57,10 @@ class EmployeeService {
       'operation_id': operationId,
       'skip': skip,
     };
-    final res = await _apiClient.post('/employee/production/operations/complete/', body: body);
+    final res = await _apiClient.post(
+      '/employee/production/operations/complete/',
+      body: body,
+    );
     return res as Map<String, dynamic>;
   }
 
@@ -69,9 +78,13 @@ class EmployeeService {
       'scrap_quantity': scrapQuantity,
       'unit_id': unitId,
       if (notes != null && notes.isNotEmpty) 'notes': notes,
-      if (submissionKey != null && submissionKey.isNotEmpty) 'submission_key': submissionKey,
+      if (submissionKey != null && submissionKey.isNotEmpty)
+        'submission_key': submissionKey,
     };
-    final res = await _apiClient.post('/employee/production/results/', body: body);
+    final res = await _apiClient.post(
+      '/employee/production/results/',
+      body: body,
+    );
     return res as Map<String, dynamic>;
   }
 
@@ -97,7 +110,8 @@ class EmployeeService {
       'material_id': materialId,
       'quantity_base': quantityBase,
       if (materialIssueId != null) 'material_issue_id': materialIssueId,
-      if (rollReference != null && rollReference.isNotEmpty) 'roll_reference': rollReference,
+      if (rollReference != null && rollReference.isNotEmpty)
+        'roll_reference': rollReference,
     };
     final res = await _apiClient.post(
       '/employee/production/results/$resultId/waste/',
@@ -165,10 +179,12 @@ class EmployeeService {
       'start_reading': startReading,
       if (operationId != null) 'operation_id': operationId,
       if (materialIssueId != null) 'material_issue_id': materialIssueId,
-      if (rollReference != null && rollReference.isNotEmpty) 'roll_reference': rollReference,
+      if (rollReference != null && rollReference.isNotEmpty)
+        'roll_reference': rollReference,
       if (notes != null && notes.isNotEmpty) 'notes': notes,
       if (continuationId != null) 'continuation_id': continuationId,
-      if (resetReason != null && resetReason.isNotEmpty) 'reset_reason': resetReason,
+      if (resetReason != null && resetReason.isNotEmpty)
+        'reset_reason': resetReason,
     };
     final res = await _apiClient.post('/employee/counters/', body: body);
     return res as Map<String, dynamic>;
@@ -210,11 +226,14 @@ class EmployeeService {
   }) async {
     final body = <String, dynamic>{
       'reason': reason.trim(),
-      if (startReading != null && startReading.isNotEmpty) 'start_reading': startReading,
-      if (endReading != null && endReading.isNotEmpty) 'end_reading': endReading,
+      if (startReading != null && startReading.isNotEmpty)
+        'start_reading': startReading,
+      if (endReading != null && endReading.isNotEmpty)
+        'end_reading': endReading,
       if (rejectedQuantity != null && rejectedQuantity.isNotEmpty)
         'rejected_quantity': rejectedQuantity,
-      if (rollReference != null && rollReference.isNotEmpty) 'roll_reference': rollReference,
+      if (rollReference != null && rollReference.isNotEmpty)
+        'roll_reference': rollReference,
       if (notes != null && notes.isNotEmpty) 'notes': notes,
     };
     final res = await _apiClient.post(
@@ -229,16 +248,22 @@ class EmployeeService {
     required String quantity,
     required int unitId,
     required int locationId,
-    required String reference,
+    String? reference,
   }) async {
+    final finalReference = reference?.trim().isNotEmpty ?? false
+        ? reference!.trim()
+        : 'FG-REC-${DateTime.now().toUtc().microsecondsSinceEpoch}';
     final body = <String, dynamic>{
       'order_id': orderId,
       'quantity': quantity,
       'unit_id': unitId,
       'location_id': locationId,
-      'reference': reference.trim(),
+      'reference': finalReference,
     };
-    final res = await _apiClient.post('/employee/finished-receipts/', body: body);
+    final res = await _apiClient.post(
+      '/employee/finished-receipts/',
+      body: body,
+    );
     return res as Map<String, dynamic>;
   }
 }

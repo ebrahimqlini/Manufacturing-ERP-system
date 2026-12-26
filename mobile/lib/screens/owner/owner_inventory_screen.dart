@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/owner_models.dart';
 import '../../services/owner_service.dart';
@@ -56,43 +58,51 @@ class _OwnerInventoryScreenState extends State<OwnerInventoryScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(child: Text(_error!))
-              : _rows.isEmpty
-                  ? Center(child: Text(context.tr('noData')))
-                  : ListView.builder(
-                      padding: const EdgeInsets.all(12),
-                      itemCount: _rows.length,
-                      itemBuilder: (context, index) {
-                        final item = _rows[index];
-                        return Card(
-                          child: ListTile(
-                            leading: Icon(
-                              Icons.inventory,
-                              color: item.belowThreshold
-                                  ? Colors.red.shade700
-                                  : const Color(0xFF1E3A8A),
-                            ),
-                            title: Text('${item.productSku} - ${item.productName}'),
-                            subtitle: Text('${context.tr('category')}: ${item.category}'),
-                            trailing: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  '${item.balance} ${item.baseUnit}',
-                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                                ),
-                                if (item.belowThreshold)
-                                  Text(
-                                    context.tr('lowStockAlerts'),
-                                    style: TextStyle(fontSize: 10, color: Colors.red.shade700),
-                                  ),
-                              ],
+          ? Center(child: Text(_error!))
+          : _rows.isEmpty
+          ? Center(child: Text(context.tr('noData')))
+          : ListView.builder(
+              padding: const EdgeInsets.all(12),
+              itemCount: _rows.length,
+              itemBuilder: (context, index) {
+                final item = _rows[index];
+                return Card(
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.inventory,
+                      color: item.belowThreshold
+                          ? context.appColors.error
+                          : context.appColors.primary,
+                    ),
+                    title: Text('${item.productSku} - ${item.productName}'),
+                    subtitle: Text(
+                      '${context.tr('category')}: ${item.category}',
+                    ),
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${item.balance} ${item.baseUnit}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                        ),
+                        if (item.belowThreshold)
+                          Text(
+                            context.tr('lowStockAlerts'),
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: context.appColors.error,
                             ),
                           ),
-                        );
-                      },
+                      ],
                     ),
+                  ),
+                );
+              },
+            ),
     );
   }
 }

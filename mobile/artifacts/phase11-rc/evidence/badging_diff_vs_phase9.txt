@@ -1,0 +1,2 @@
+=> package: name='com.paperfactory.erp.paper_factory_mobile.licensetest' versionCode='4' versionName='1.0.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+<= package: name='com.paperfactory.erp.paper_factory_mobile.licensetest' versionCode='3' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'

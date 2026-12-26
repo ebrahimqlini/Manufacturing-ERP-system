@@ -17,13 +17,14 @@ class SecureTokenStore implements TokenStore {
   final FlutterSecureStorage _storage;
 
   SecureTokenStore({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   @override
   Future<String?> read() => _storage.read(key: _tokenKey);
 
   @override
-  Future<void> write(String token) => _storage.write(key: _tokenKey, value: token);
+  Future<void> write(String token) =>
+      _storage.write(key: _tokenKey, value: token);
 
   @override
   Future<void> delete() => _storage.delete(key: _tokenKey);

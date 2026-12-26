@@ -1,0 +1,25 @@
+=== adb devices
+List of devices attached
+R9YRB0QGPWJ	device
+
+=== pm path com.paperfactory.erp.paper_factory_mobile.licensetest
+package:/data/app/~~d8dL32fMTWvP6FHFOHxjxA==/com.paperfactory.erp.paper_factory_mobile.licensetest-odFnETMxTe8kFLd0p57gYA==/base.apk
+=== installed base.apk sha256
+a3903cfe39d601887bde0d1901129e9e2da56096ea3bb87efc5fe515bcf2204d  /data/app/~~d8dL32fMTWvP6FHFOHxjxA==/com.paperfactory.erp.paper_factory_mobile.licensetest-odFnETMxTe8kFLd0p57gYA==/base.apk
+=== package identity (read-only dumpsys)
+userId=10292
+pkg=Package{eee8026 com.paperfactory.erp.paper_factory_mobile.licensetest}
+versionCode=3 minSdk=24 targetSdk=36
+versionName=1.0.2
+apkSigningVersion=2
+lastUpdateTime=2026-12-24 23:31:42
+signatures=PackageSignatures{95c7792 version:2, signatures:[a3b90575], past signatures:[]}
+android.permission.INTERNET
+android.permission.REQUEST_INSTALL_PACKAGES
+android.permission.INTERNET: granted=true
+android.permission.REQUEST_INSTALL_PACKAGES: granted=false
+firstInstallTime=2026-12-21 22:56:52
+=== device properties (read-only)
+SM-A037F
+13
+33

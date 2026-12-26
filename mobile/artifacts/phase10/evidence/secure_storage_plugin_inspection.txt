@@ -1,0 +1,117 @@
+SOURCE C:\Users\Ibrahim\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\lib\options\android_options.dart
+--- AndroidOptions constructor/default field declarations ---
+1: // Ignore name convention for constants for backwards compatibility
+2: // ignore_for_file: constant_identifier_names
+3:
+4: part of '../flutter_secure_storage.dart';
+5:
+6: /// Algorithm used to encrypt/wrap the secret key in Android KeyStore.
+7: enum KeyCipherAlgorithm {
+8:   /// RSA/ECB/OAEPWithSHA-256AndMGF1Padding (default, API 23+).
+9:   RSA_ECB_OAEPwithSHA_256andMGF1Padding,
+10:
+11:   /// AES/GCM/NoPadding for KeyStore-based key wrapping (supports biometrics).
+12:   AES_GCM_NoPadding,
+13: }
+14:
+15: /// Algorithm used to encrypt stored data.
+16: enum StorageCipherAlgorithm {
+17:   /// AES/GCM/NoPadding (default, API 23+).
+18:   AES_GCM_NoPadding,
+19: }
+20:
+21: /// Controls which authentication methods are accepted when biometric
+22: /// authentication is used.
+33:
+34: /// Specific options for Android platform.
+35: class AndroidOptions extends Options {
+36:   /// Standard secure storage using AES-GCM with RSA OAEP key wrapping.
+37:   ///
+38:   /// This is the default constructor with strong security:
+39:   /// - RSA/ECB/OAEPWithSHA-256AndMGF1Padding for key protection
+40:   /// - AES/GCM/NoPadding for data encryption
+41:   /// - No biometric authentication required
+42:   /// - API 23+ (Android 6.0+)
+43:   ///
+44:   /// For biometric authentication, use `AndroidOptions.biometric()`.
+45:   ///
+46:   /// Advanced users can customize cipher algorithms for specific use cases:
+47:   /// - AES_GCM_NoPadding storage + RSA key ciphers (standard RSA wrapping)
+48:   /// - AES_GCM_NoPadding storage + AES_GCM_NoPadding key
+49:   ///   (KeyStore-based, supports biometrics)
+50:   const AndroidOptions({
+51:     bool resetOnError = true,
+52:     bool migrateOnAlgorithmChange = true,
+53:     bool migrateWithBackup = false,
+54:     bool enforceBiometrics = false,
+55:     bool requireBiometricsPerOperation = false,
+56:     KeyCipherAlgorithm keyCipherAlgorithm =
+57:         KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
+58:     StorageCipherAlgorithm storageCipherAlgorithm =
+59:         StorageCipherAlgorithm.AES_GCM_NoPadding,
+60:     AndroidBiometricType biometricType =
+61:         AndroidBiometricType.biometricOrDeviceCredential,
+62:     bool requireBiometricConfirmation = true,
+63:     this.preferencesKeyPrefix,
+64:     this.storageNamespace,
+65:     this.biometricPromptTitle,
+66:     this.biometricPromptSubtitle,
+67:     this.biometricPromptNegativeButton,
+68:   }) : _resetOnError = resetOnError,
+69:        _migrateOnAlgorithmChange = migrateOnAlgorithmChange,
+70:        _migrateWithBackup = migrateWithBackup,
+71:        _enforceBiometrics = enforceBiometrics,
+72:        _requireBiometricsPerOperation = requireBiometricsPerOperation,
+73:        _keyCipherAlgorithm = keyCipherAlgorithm,
+74:        _storageCipherAlgorithm = storageCipherAlgorithm,
+75:        _biometricType = biometricType,
+--- default options / end of file ---
+262:     String? storageNamespace,
+263:     String? biometricPromptTitle,
+264:     String? biometricPromptSubtitle,
+265:     String? biometricPromptNegativeButton,
+266:   }) => AndroidOptions(
+267:     resetOnError: resetOnError ?? _resetOnError,
+268:     migrateOnAlgorithmChange:
+269:         migrateOnAlgorithmChange ?? _migrateOnAlgorithmChange,
+270:     migrateWithBackup: migrateWithBackup ?? _migrateWithBackup,
+271:     enforceBiometrics: enforceBiometrics ?? _enforceBiometrics,
+272:     requireBiometricsPerOperation:
+273:         requireBiometricsPerOperation ?? _requireBiometricsPerOperation,
+274:     keyCipherAlgorithm: keyCipherAlgorithm ?? _keyCipherAlgorithm,
+275:     storageCipherAlgorithm: storageCipherAlgorithm ?? _storageCipherAlgorithm,
+276:     biometricType: biometricType ?? _biometricType,
+277:     requireBiometricConfirmation:
+278:         requireBiometricConfirmation ?? _requireBiometricConfirmation,
+279:     preferencesKeyPrefix: preferencesKeyPrefix ?? this.preferencesKeyPrefix,
+280:     storageNamespace: storageNamespace ?? this.storageNamespace,
+281:     biometricPromptTitle: biometricPromptTitle ?? this.biometricPromptTitle,
+282:     biometricPromptSubtitle:
+283:         biometricPromptSubtitle ?? this.biometricPromptSubtitle,
+284:     biometricPromptNegativeButton:
+285:         biometricPromptNegativeButton ?? this.biometricPromptNegativeButton,
+286:   );
+287: }
+SOURCE C:\Users\Ibrahim\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\android\src\main\java\com\it_nomads\fluttersecurestorage\FlutterSecureStorage.java
+--- around line 264 ---
+260:         });
+261:     }
+262:
+263:     private void continueInitialize(FlutterSecureStorageConfig config, SecurePreferencesCallback<Void> callback) {
+264:         SharedPreferences dataPreferences = context.getSharedPreferences(
+265:                 config.getEffectiveDataPrefsName(),
+266:                 Context.MODE_PRIVATE
+267:         );
+268:
+269:         NamespacedConfigSource configSource = new NamespacedConfigSource(context, config.getEffectiveDataPrefsName());
+--- around line 48 ---
+44:         this.context = context.getApplicationContext();
+45:     }
+46:
+47:     public String addPrefixToKey(String key) {
+48:         return config.getSharedPreferencesKeyPrefix() + "_" + key;
+49:     }
+50:
+51:     public boolean containsKey(String key) {
+52:         return preferences.contains(key);
+53:     }

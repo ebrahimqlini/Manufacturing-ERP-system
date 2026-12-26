@@ -1,0 +1,18 @@
+Phase 11 pre-change baseline
+============================
+Repository HEAD: cc65df6
+Date/time (local): 2026-12-26
+
+Authoritative version file: mobile/pubspec.yaml
+Version line before: version: 1.0.2+3
+SHA-256 before: D66B99073CD5B3F4EB46BD443650D954C80A367BB136479861FD0CC36B3FA0E6
+
+Generated / non-authoritative references:
+- mobile/android/app/build.gradle.kts maps versionCode/versionName from flutter.versionCode/flutter.versionName (pubspec).
+- mobile/android/local.properties (generated, ignored): flutter.versionName=1.0.2, flutter.versionCode=3.
+- mobile/lib/config/license_config.dart has separate legacy LicenseConfig.appVersionCode=1/appVersionName='1.0.0'; not the Android package version authority and frozen by Phase 11 scope.
+- mobile/pubspec.yaml version is the only Android Flutter version authority.
+
+Baseline APK hashes:
+- original: a3903cfe39d601887bde0d1901129e9e2da56096ea3bb87efc5fe515bcf2204d (69610922 bytes)
+- phase9:  2b1170315e10a05e44601630cff0eda811635569d9cc2a9ca71a5f585893b20c (69660418 bytes)

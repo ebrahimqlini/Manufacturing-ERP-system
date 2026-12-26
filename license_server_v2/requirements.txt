@@ -1,0 +1,15 @@
+# Runtime dependencies (Python 3.12) - exact pins
+fastapi==0.167.0
+uvicorn==0.56.0
+SQLAlchemy==2.1.10
+pydantic-settings==2.16.4
+alembic==1.20.1
+argon2-cffi==25.1.0
+cryptography==46.0.3
+
+# IANA timezone data for zoneinfo on Windows (Africa/Cairo business dates).
+tzdata==2026.6
+
+# Test dependencies
+pytest==9.2.0
+httpx==0.29.0

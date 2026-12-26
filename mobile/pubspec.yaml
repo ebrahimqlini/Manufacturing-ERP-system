@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.3+4
 
 environment:
   sdk: ^3.13.7
@@ -41,9 +41,22 @@ dependencies:
   shared_preferences: ^2.5.6
   provider: ^6.1.5+1
   flutter_secure_storage: ^11.2.0
+  sqflite: ^2.4.5
+  decimal: ^3.2.6
+  cryptography: ^2.9.0
+  permission_handler: 12.0.1
+  crypto: ^3.0.3
+  path_provider: ^2.1.6
+  image_picker: ^1.2.4
+  workmanager: ^0.10.10
+  drive_auth_android:
+    path: plugins/drive_auth_android
+  archive: ^4.0.0
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -52,6 +65,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.5
+  uuid: ^4.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

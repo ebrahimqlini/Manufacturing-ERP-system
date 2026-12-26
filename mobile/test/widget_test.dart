@@ -13,20 +13,29 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('LoginScreen renders fields and login button in Arabic RTL', (WidgetTester tester) async {
+  testWidgets('LoginScreen renders fields and login button in Arabic RTL', (
+    WidgetTester tester,
+  ) async {
     SharedPreferences.setMockInitialValues({'app_language': 'ar'});
     final storageService = await StorageService.init(
       tokenStore: InMemoryTokenStore(),
     );
     final apiClient = ApiClient(storageService: storageService);
-    final authService = AuthService(apiClient: apiClient, storageService: storageService);
+    final authService = AuthService(
+      apiClient: apiClient,
+      storageService: storageService,
+    );
 
     await tester.pumpWidget(
       MultiProvider(
         providers: [
           Provider<StorageService>.value(value: storageService),
-          ChangeNotifierProvider<LocaleProvider>(create: (_) => LocaleProvider(storageService)),
-          ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider(authService)),
+          ChangeNotifierProvider<LocaleProvider>(
+            create: (_) => LocaleProvider(storageService),
+          ),
+          ChangeNotifierProvider<AuthProvider>(
+            create: (_) => AuthProvider(authService),
+          ),
         ],
         child: MaterialApp(
           locale: const Locale('ar'),

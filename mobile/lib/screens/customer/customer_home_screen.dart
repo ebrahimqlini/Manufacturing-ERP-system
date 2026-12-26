@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/customer_models.dart';
 import '../../providers/auth_provider.dart';
-import '../../providers/locale_provider.dart';
 import '../../services/customer_service.dart';
 import '../settings_screen.dart';
 import 'create_order_request_screen.dart';
+import 'customer_delivery_locations_screen.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
@@ -15,7 +17,8 @@ class CustomerHomeScreen extends StatefulWidget {
   State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
 }
 
-class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTickerProviderStateMixin {
+class _CustomerHomeScreenState extends State<CustomerHomeScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -33,54 +36,70 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
   @override
   Widget build(BuildContext context) {
     final auth = Provider.of<AuthProvider>(context);
-    final locale = Provider.of<LocaleProvider>(context);
+    final colors = Theme.of(context).colorScheme;
+    final appBarForeground =
+        Theme.of(context).appBarTheme.foregroundColor ??
+        Theme.of(context).colorScheme.onPrimary;
 
     return Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.tr('customerPortal'), style: const TextStyle(fontSize: 16)),
             Text(
-              auth.currentUser?.customerNameAr ?? auth.currentUser?.displayName ?? "",
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.normal, color: Colors.white70),
+              context.tr('customerPortal'),
+              style: const TextStyle(fontSize: 16),
+            ),
+            Text(
+              auth.currentUser?.customerNameAr ??
+                  auth.currentUser?.displayName ??
+                  "",
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.normal,
+                color: appBarForeground.withValues(alpha: 0.8),
+              ),
             ),
           ],
         ),
         actions: [
-          IconButton(icon: const Icon(Icons.language), onPressed: () => locale.toggleLocale()),
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const SettingsScreen()),
-              );
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
             },
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: Colors.white,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white60,
+          indicatorColor: appBarForeground,
+          labelColor: appBarForeground,
+          unselectedLabelColor: appBarForeground.withValues(alpha: 0.72),
           tabs: [
-            Tab(icon: const Icon(Icons.storefront_outlined), text: context.tr('productCatalog')),
-            Tab(icon: const Icon(Icons.receipt_long_outlined), text: context.tr('myOrders')),
-            Tab(icon: const Icon(Icons.person_outline), text: context.tr('accountData')),
+            Tab(
+              icon: const Icon(Icons.storefront_outlined),
+              text: context.tr('productCatalog'),
+            ),
+            Tab(
+              icon: const Icon(Icons.receipt_long_outlined),
+              text: context.tr('myOrders'),
+            ),
+            Tab(
+              icon: const Icon(Icons.person_outline),
+              text: context.tr('accountData'),
+            ),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
-          _buildCatalogTab(),
-          _buildOrdersTab(),
-          _buildProfileTab(),
-        ],
+        children: [_buildCatalogTab(), _buildOrdersTab(), _buildAccountTab()],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: const Color(0xFF1E3A8A),
-        foregroundColor: Colors.white,
+        backgroundColor: colors.primary,
+        foregroundColor: colors.onPrimary,
         icon: const Icon(Icons.add_shopping_cart),
         label: Text(context.tr('createOrderRequest')),
         onPressed: () async {
@@ -97,6 +116,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
 
   Widget _buildCatalogTab() {
     final service = Provider.of<CustomerService>(context, listen: false);
+    final colors = Theme.of(context).colorScheme;
 
     return FutureBuilder<List<CustomerProduct>>(
       future: service.getProducts(),
@@ -105,7 +125,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('${context.tr('error')}: ${snapshot.error}'));
+          return Center(
+            child: Text('${context.tr('error')}: ${snapshot.error}'),
+          );
         }
         final products = snapshot.data ?? [];
         if (products.isEmpty) {
@@ -119,11 +141,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
             final p = products[index];
             return Card(
               child: ListTile(
-                leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFF1F5F9),
-                  child: Icon(Icons.coffee_outlined, color: Color(0xFF1E3A8A)),
+                leading: CircleAvatar(
+                  backgroundColor: colors.surfaceContainerHighest,
+                  child: Icon(
+                    Icons.coffee_outlined,
+                    color: colors.primary,
+                  ),
                 ),
-                title: Text('${p.sku} - ${p.nameAr}'),
+                title: Text(p.nameAr),
                 subtitle: Text('${context.tr('baseUnit')}: ${p.baseUnit}'),
                 trailing: p.referencePrice != null
                     ? Column(
@@ -131,12 +156,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            '${p.referencePrice} ${p.referencePriceUnit ?? ''}'.trim(),
-                            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green),
+                            '${p.referencePrice} ${p.referencePriceUnit ?? ''}'
+                                .trim(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: context.appColors.success,
+                            ),
                           ),
                           Text(
                             context.tr('referencePrice'),
-                            style: const TextStyle(fontSize: 10, color: Colors.grey),
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
                           ),
                         ],
                       )
@@ -159,7 +193,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('${context.tr('error')}: ${snapshot.error}'));
+          return Center(
+            child: Text('${context.tr('error')}: ${snapshot.error}'),
+          );
         }
         final orders = snapshot.data ?? [];
         if (orders.isEmpty) {
@@ -173,30 +209,42 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
             final o = orders[index];
             return Card(
               child: ListTile(
-                title: Text(o.orderNumber, style: const TextStyle(fontWeight: FontWeight.bold)),
+                title: Text(
+                  o.orderNumber,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('${context.tr('orderDate')}: ${o.orderDate}'),
                     if (o.customerReference != null)
-                      Text('${context.tr('customerReference')}: ${o.customerReference}'),
+                      Text(
+                        '${context.tr('customerReference')}: ${o.customerReference}',
+                      ),
                     Text('${context.tr('orderedValue')}: ${o.orderedValue}'),
                     Text('${context.tr('shippedValue')}: ${o.shippedValue}'),
                     if (o.shipmentStateDisplay.isNotEmpty)
-                      Text('${context.tr('shipmentState')}: ${o.shipmentStateDisplay}'),
+                      Text(
+                        '${context.tr('shipmentState')}: ${o.shipmentStateDisplay}',
+                      ),
                     const SizedBox(height: 4),
                     Text(
                       '${context.tr('pricingStatus')}: ${_pricingStatusLabel(o.pricingStatus)}',
                       style: TextStyle(
                         fontSize: 12,
-                        color: o.pricingStatus == 'PENDING_REVIEW' ? Colors.orange.shade800 : Colors.green.shade800,
+                        color: o.pricingStatus == 'PENDING_REVIEW'
+                            ? context.appColors.warning
+                            : context.appColors.success,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
                 ),
                 trailing: Chip(
-                  label: Text(o.statusDisplay, style: const TextStyle(fontSize: 11)),
+                  label: Text(
+                    o.statusDisplay,
+                    style: const TextStyle(fontSize: 11),
+                  ),
                 ),
               ),
             );
@@ -219,8 +267,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
     }
   }
 
-  Widget _buildProfileTab() {
+  Widget _buildAccountTab() {
     final service = Provider.of<CustomerService>(context, listen: false);
+    final colors = Theme.of(context).colorScheme;
 
     return FutureBuilder<CustomerProfile>(
       future: service.getProfile(),
@@ -229,7 +278,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('${context.tr('error')}: ${snapshot.error}'));
+          return Center(
+            child: Text('${context.tr('error')}: ${snapshot.error}'),
+          );
         }
         final p = snapshot.data;
         if (p == null) {
@@ -244,21 +295,56 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    const CircleAvatar(
+                    CircleAvatar(
                       radius: 36,
-                      backgroundColor: Color(0xFF1E3A8A),
-                      child: Icon(Icons.business, color: Colors.white, size: 36),
+                      backgroundColor: colors.primary,
+                      child: Icon(
+                        Icons.business,
+                        color: colors.onPrimary,
+                        size: 36,
+                      ),
                     ),
                     const SizedBox(height: 12),
-                    Text(p.nameAr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                    Text(p.code, style: const TextStyle(color: Colors.grey)),
+                    Text(
+                      p.nameAr,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const Divider(height: 24),
                     _profileRow(context.tr('contactPerson'), p.contactPerson),
                     _profileRow(context.tr('phone'), p.phone),
+                    // WhatsApp is only shown when it differs from the phone.
+                    _profileRow(
+                      context.tr('whatsapp'),
+                      p.whatsapp.isNotEmpty
+                          ? p.whatsapp
+                          : context.tr('sameAsPhone'),
+                    ),
                     _profileRow(context.tr('email'), p.email),
                     _profileRow(context.tr('address'), p.address),
                   ],
                 ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: ListTile(
+                leading: Icon(
+                  Icons.local_shipping_outlined,
+                  color: colors.primary,
+                ),
+                title: Text(context.tr('deliveryLocations')),
+                subtitle: Text(context.tr('deliveryLocationsNavHint')),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const CustomerDeliveryLocationsScreen(),
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -273,8 +359,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with SingleTick
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: Colors.grey, fontSize: 13)),
-          Text(value.isNotEmpty ? value : '-', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+          Text(
+            label,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontSize: 13,
+            ),
+          ),
+          Text(
+            value.isNotEmpty ? value : '-',
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+          ),
         ],
       ),
     );

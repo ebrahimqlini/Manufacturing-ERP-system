@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
 import '../config/api_config.dart';
 import 'storage_service.dart';
 
@@ -11,11 +13,7 @@ class ApiException implements Exception {
   final String message;
   final dynamic details;
 
-  ApiException({
-    required this.statusCode,
-    required this.message,
-    this.details,
-  });
+  ApiException({required this.statusCode, required this.message, this.details});
 
   @override
   String toString() => 'ApiException($statusCode): $message';
@@ -24,21 +22,29 @@ class ApiException implements Exception {
 class ApiClient {
   final StorageService storageService;
   final http.Client _httpClient;
+  Future<void> Function()? onUnauthorized;
 
-  ApiClient({
-    required this.storageService,
-    http.Client? httpClient,
-  })  : _httpClient = httpClient ?? http.Client();
+  ApiClient({required this.storageService, http.Client? httpClient})
+    : _httpClient = httpClient ?? http.Client();
 
   String get _baseUrl {
     String base = storageService.getBaseUrl().trim();
     while (base.endsWith('/')) {
       base = base.substring(0, base.length - 1);
     }
+    final configuredUri = Uri.tryParse(base);
+    if (configuredUri == null ||
+        !configuredUri.hasAuthority ||
+        configuredUri.host.isEmpty) {
+      throw ApiException(
+        statusCode: 0,
+        message: 'Configure an API server address in Settings.',
+      );
+    }
     if (!base.endsWith(ApiConfig.apiVersion)) {
       base = '$base${ApiConfig.apiVersion}';
     }
-    if (kReleaseMode && Uri.tryParse(base)?.scheme != 'https') {
+    if (kReleaseMode && configuredUri.scheme != 'https') {
       throw ApiException(
         statusCode: 0,
         message: 'A secure HTTPS API address is required in release builds.',
@@ -61,21 +67,33 @@ class ApiClient {
     return headers;
   }
 
-  Future<dynamic> get(String endpoint, {Map<String, String>? queryParams, bool authenticated = true}) async {
-    final uri = Uri.parse('$_baseUrl$endpoint').replace(queryParameters: queryParams);
+  Future<dynamic> get(
+    String endpoint, {
+    Map<String, String>? queryParams,
+    bool authenticated = true,
+  }) async {
+    final uri = Uri.parse('$_baseUrl$endpoint')
+        .replace(queryParameters: queryParams);
     try {
       final response = await _httpClient
           .get(uri, headers: _buildHeaders(authenticated: authenticated))
           .timeout(ApiConfig.connectTimeout);
-      return _processResponse(response);
+      return await _processResponse(response, authenticated: authenticated);
     } on SocketException catch (e) {
       throw ApiException(statusCode: 0, message: 'تعذر الاتصال بالخادم: $e');
     } on TimeoutException {
-      throw ApiException(statusCode: 408, message: 'انتهت مهلة انتظار استجابة الخادم.');
+      throw ApiException(
+        statusCode: 408,
+        message: 'انتهت مهلة انتظار استجابة الخادم.',
+      );
     }
   }
 
-  Future<dynamic> post(String endpoint, {Map<String, dynamic>? body, bool authenticated = true}) async {
+  Future<dynamic> post(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    bool authenticated = true,
+  }) async {
     final uri = Uri.parse('$_baseUrl$endpoint');
     try {
       final response = await _httpClient
@@ -85,15 +103,88 @@ class ApiClient {
             body: body != null ? jsonEncode(body) : null,
           )
           .timeout(ApiConfig.connectTimeout);
-      return _processResponse(response);
+      return await _processResponse(response, authenticated: authenticated);
     } on SocketException catch (e) {
       throw ApiException(statusCode: 0, message: 'تعذر الاتصال بالخادم: $e');
     } on TimeoutException {
-      throw ApiException(statusCode: 408, message: 'انتهت مهلة انتظار استجابة الخادم.');
+      throw ApiException(
+        statusCode: 408,
+        message: 'انتهت مهلة انتظار استجابة الخادم.',
+      );
     }
   }
 
-  dynamic _processResponse(http.Response response) {
+  Future<dynamic> put(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    bool authenticated = true,
+  }) async {
+    final uri = Uri.parse('$_baseUrl$endpoint');
+    try {
+      final response = await _httpClient
+          .put(
+            uri,
+            headers: _buildHeaders(authenticated: authenticated),
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(ApiConfig.connectTimeout);
+      return await _processResponse(response, authenticated: authenticated);
+    } on SocketException catch (e) {
+      throw ApiException(statusCode: 0, message: 'تعذر الاتصال بالخادم: $e');
+    } on TimeoutException {
+      throw ApiException(
+        statusCode: 408,
+        message: 'انتهت مهلة انتظار استجابة الخادم.',
+      );
+    }
+  }
+
+  Future<dynamic> patch(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    bool authenticated = true,
+  }) async {
+    final uri = Uri.parse('$_baseUrl$endpoint');
+    try {
+      final response = await _httpClient
+          .patch(
+            uri,
+            headers: _buildHeaders(authenticated: authenticated),
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(ApiConfig.connectTimeout);
+      return await _processResponse(response, authenticated: authenticated);
+    } on SocketException catch (e) {
+      throw ApiException(statusCode: 0, message: 'تعذر الاتصال بالخادم: $e');
+    } on TimeoutException {
+      throw ApiException(
+        statusCode: 408,
+        message: 'انتهت مهلة انتظار استجابة الخادم.',
+      );
+    }
+  }
+
+  Future<dynamic> delete(String endpoint, {bool authenticated = true}) async {
+    final uri = Uri.parse('$_baseUrl$endpoint');
+    try {
+      final response = await _httpClient
+          .delete(uri, headers: _buildHeaders(authenticated: authenticated))
+          .timeout(ApiConfig.connectTimeout);
+      return await _processResponse(response, authenticated: authenticated);
+    } on SocketException catch (e) {
+      throw ApiException(statusCode: 0, message: 'تعذر الاتصال بالخادم: $e');
+    } on TimeoutException {
+      throw ApiException(
+        statusCode: 408,
+        message: 'انتهت مهلة انتظار استجابة الخادم.',
+      );
+    }
+  }
+
+  Future<dynamic> _processResponse(
+    http.Response response, {
+    required bool authenticated,
+  }) async {
     if (response.statusCode == 204) {
       return null;
     }
@@ -109,6 +200,11 @@ class ApiClient {
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return decoded;
+    }
+
+    if (response.statusCode == 401 && authenticated) {
+      await storageService.clearToken();
+      await onUnauthorized?.call();
     }
 
     // Extract error message from DRF format or generic envelope
@@ -139,7 +235,9 @@ class ApiClient {
     if (detail is List && detail.isNotEmpty) return detail.first.toString();
     if (detail is Map) {
       final entries = detail.entries.map((e) {
-        final val = e.value is List ? (e.value as List).join(', ') : e.value.toString();
+        final val = e.value is List
+            ? (e.value as List).join(', ')
+            : e.value.toString();
         return '${e.key}: $val';
       });
       return entries.join('\n');

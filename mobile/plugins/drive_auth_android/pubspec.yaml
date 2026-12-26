@@ -1,0 +1,18 @@
+name: drive_auth_android
+description: "Local Android bridge for Google Identity Services AuthorizationClient."
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.paperfactory.erp.drive_auth_android
+        pluginClass: DriveAuthAndroidPlugin

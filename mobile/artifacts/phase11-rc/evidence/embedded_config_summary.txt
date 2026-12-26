@@ -1,0 +1,51 @@
+Embedded license/lease/database configuration strings (lib/arm64-v8a/libapp.so)
+====================================================================================
+NEEDLE: manufacturing-erp-license-server
+  original count=1 sample='manufacturing-erp-license-server'
+  phase9   count=1 sample='manufacturing-erp-license-server'
+  phase11  count=1 sample='manufacturing-erp-license-server'
+
+NEEDLE: https://paperfactory-license.shares.zrok.io
+  original count=1 sample='https://paperfactory-license.shares.zrok.io'
+  phase9   count=1 sample='https://paperfactory-license.shares.zrok.io'
+  phase11  count=1 sample='https://paperfactory-license.shares.zrok.io'
+
+NEEDLE: MCowBQYDK2VwAyEAybg615WO2qG15dAi2chIdUFAVz0nqx+7fsMUAAfPZfw=
+  original count=1 sample='-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAybg615WO2qG15dAi2chIdUFAVz0nqx+7fsMUAAfPZfw=\\n-----END PUBLIC KEY-----'
+  phase9   count=1 sample='-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAybg615WO2qG15dAi2chIdUFAVz0nqx+7fsMUAAfPZfw=\\n-----END PUBLIC KEY-----'
+  phase11  count=1 sample='-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAybg615WO2qG15dAi2chIdUFAVz0nqx+7fsMUAAfPZfw=\\n-----END PUBLIC KEY-----'
+
+NEEDLE: 35c09f37151d7168ba17ae35dbbbed07aacc0dbf10b9365c5d2be2d7291fa64f
+  original count=1 sample='35c09f37151d7168ba17ae35dbbbed07aacc0dbf10b9365c5d2be2d7291fa64f'
+  phase9   count=1 sample='35c09f37151d7168ba17ae35dbbbed07aacc0dbf10b9365c5d2be2d7291fa64f'
+  phase11  count=1 sample='35c09f37151d7168ba17ae35dbbbed07aacc0dbf10b9365c5d2be2d7291fa64f'
+
+NEEDLE: ed25519:35c09f37151d7168ba17ae35dbbbed07
+  original count=1 sample='ed25519:35c09f37151d7168ba17ae35dbbbed07'
+  phase9   count=1 sample='ed25519:35c09f37151d7168ba17ae35dbbbed07'
+  phase11  count=1 sample='ed25519:35c09f37151d7168ba17ae35dbbbed07'
+
+NEEDLE: PRAGMA user_version = 23
+  original count=0 sample=''
+  phase9   count=1 sample='PRAGMA user_version = 23'
+  phase11  count=1 sample='PRAGMA user_version = 23'
+
+NEEDLE: ALTER TABLE production_orders ADD COLUMN production_line
+  original count=0 sample=''
+  phase9   count=1 sample="ALTER TABLE production_orders ADD COLUMN production_line TEXT NOT NULL DEFAULT ''"
+  phase11  count=1 sample="ALTER TABLE production_orders ADD COLUMN production_line TEXT NOT NULL DEFAULT ''"
+
+NEEDLE: paperfactory.lease.envelope.v1
+  original count=1 sample='paperfactory.lease.envelope.v1'
+  phase9   count=1 sample='paperfactory.lease.envelope.v1'
+  phase11  count=1 sample='paperfactory.lease.envelope.v1'
+
+NEEDLE: paperfactory.factory.binding.v1
+  original count=1 sample='paperfactory.factory.binding.v14'
+  phase9   count=1 sample='paperfactory.factory.binding.v14'
+  phase11  count=1 sample='paperfactory.factory.binding.v14'
+
+NEEDLE: paperfactory.license.revoked.v1
+  original count=1 sample='paperfactory.license.revoked.v1'
+  phase9   count=1 sample='paperfactory.license.revoked.v1'
+  phase11  count=1 sample='paperfactory.license.revoked.v1'

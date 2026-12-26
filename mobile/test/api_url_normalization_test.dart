@@ -12,7 +12,9 @@ void main() {
 
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
-      storageService = await StorageService.init(tokenStore: InMemoryTokenStore());
+      storageService = await StorageService.init(
+        tokenStore: InMemoryTokenStore(),
+      );
     });
 
     Future<Uri> requestUriFor(String baseUrl) async {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../services/api_client.dart';
@@ -65,9 +67,15 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           decoration: InputDecoration(labelText: context.tr('reason')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.tr('cancel'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(context.tr('cancel')),
+          ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(context.tr('reverse')),
           ),
@@ -80,7 +88,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     if (confirmed == true && reasonController.text.trim().isNotEmpty) {
       final service = Provider.of<EmployeeService>(context, listen: false);
       try {
-        await service.reverseResult(resultId: resultId, reason: reasonController.text.trim());
+        await service.reverseResult(
+          resultId: resultId,
+          reason: reasonController.text.trim(),
+        );
         _fetchDetail();
       } on ApiException catch (e) {
         _showError(e.message);
@@ -95,7 +106,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         title: Text(context.tr('confirmZeroWaste')),
         content: Text(context.tr('confirmZeroWasteMessage')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.tr('cancel'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(context.tr('cancel')),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(context.tr('confirm')),
@@ -119,8 +133,12 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
 
   void _showError(String msg) {
     if (!mounted) return;
+    final semantic = context.appColors;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(msg), backgroundColor: Colors.red.shade700),
+      SnackBar(
+        content: Text(msg, style: TextStyle(color: semantic.onErrorContainer)),
+        backgroundColor: semantic.errorContainer,
+      ),
     );
   }
 
@@ -142,7 +160,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             children: [
               Text(_error ?? context.tr('noData')),
               const SizedBox(height: 12),
-              ElevatedButton(onPressed: _fetchDetail, child: Text(context.tr('refresh'))),
+              ElevatedButton(
+                onPressed: _fetchDetail,
+                child: Text(context.tr('refresh')),
+              ),
             ],
           ),
         ),
@@ -150,7 +171,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     }
 
     final order = _order!;
-    final employeeService = Provider.of<EmployeeService>(context, listen: false);
+    final employeeService = Provider.of<EmployeeService>(
+      context,
+      listen: false,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -164,7 +188,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         children: [
           // Order Header
           Card(
-            color: Colors.blue.shade50,
+            color: context.appColors.infoContainer,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -175,16 +199,28 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     children: [
                       Text(
                         order.product,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1E3A8A)),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: context.appColors.onInfoContainer,
+                        ),
                       ),
                       Chip(
-                        label: Text(order.status, style: const TextStyle(fontSize: 12, color: Colors.white)),
-                        backgroundColor: const Color(0xFF1E3A8A),
+                        label: Text(
+                          order.status,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
+                        ),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text('${context.tr('productionLine')}: ${order.productionLine}'),
+                  Text(
+                    '${context.tr('productionLine')}: ${order.productionLine}',
+                  ),
                   Text(
                     '${context.tr('plannedQuantity')}: '
                     '${order.plannedQuantity} ${order.unit} '
@@ -197,18 +233,26 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           const SizedBox(height: 12),
 
           // Operations Section
-          Text(context.tr('operations'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            context.tr('operations'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 6),
           ...order.operations.map((op) {
             return Card(
               child: ListTile(
-                title: Text('${op.sequence}. ${op.name} ${op.isOptional ? "(${context.tr('skipOperation')})" : ""}'),
+                title: Text(
+                  '${op.sequence}. ${op.name} ${op.isOptional ? "(${context.tr('skipOperation')})" : ""}',
+                ),
                 subtitle: Text('${context.tr('status')}: ${op.status}'),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.add_task, color: Colors.blue),
+                      icon: Icon(
+                        Icons.add_task,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                       tooltip: context.tr('recordProgress'),
                       onPressed: () async {
                         final res = await showDialog<bool>(
@@ -224,7 +268,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     ),
                     if (!op.isCompleted)
                       IconButton(
-                        icon: const Icon(Icons.check_circle_outline, color: Colors.green),
+                        icon: Icon(
+                          Icons.check_circle_outline,
+                          color: context.appColors.success,
+                        ),
                         tooltip: context.tr('completeOperation'),
                         onPressed: () async {
                           try {
@@ -246,7 +293,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           const SizedBox(height: 16),
 
           // Material Requirements Section
-          Text(context.tr('requirements'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            context.tr('requirements'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 6),
           ...order.materials.map((mat) {
             return Card(
@@ -265,10 +315,15 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                       '${context.tr('issued')}: ${mat.issuedBase} | '
                       '${context.tr('remaining')}: ${mat.remainingBase}',
                     ),
-                    if (double.tryParse(mat.shortageBase) != null && double.parse(mat.shortageBase) > 0)
+                    if (double.tryParse(mat.shortageBase) != null &&
+                        double.parse(mat.shortageBase) > 0)
                       Text(
                         '${context.tr('availableShortage')}: ${mat.shortageBase}',
-                        style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 12),
+                        style: TextStyle(
+                          color: context.appColors.error,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
                       ),
                   ],
                 ),
@@ -281,7 +336,13 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(context.tr('recordResult'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(
+                context.tr('recordResult'),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               ElevatedButton.icon(
                 icon: const Icon(Icons.add, size: 16),
                 label: Text(context.tr('recordResult')),
@@ -300,18 +361,27 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           ),
           const SizedBox(height: 6),
           if (order.results.isEmpty)
-            Card(child: Padding(padding: const EdgeInsets.all(12), child: Text(context.tr('noData'))))
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(context.tr('noData')),
+              ),
+            )
           else
             ...order.results.map((res) {
               return Card(
-                color: res.reversed ? Colors.grey.shade100 : Colors.white,
+                color: res.reversed
+                    ? Theme.of(context).colorScheme.surfaceContainerHighest
+                    : Theme.of(context).colorScheme.surface,
                 child: ListTile(
                   title: Text(
                     '${context.tr('good')}: ${res.goodQuantity} ${res.unit} | '
                     '${context.tr('scrap')}: ${res.scrapQuantity}',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      decoration: res.reversed ? TextDecoration.lineThrough : null,
+                      decoration: res.reversed
+                          ? TextDecoration.lineThrough
+                          : null,
                     ),
                   ),
                   subtitle: Text(
@@ -355,7 +425,12 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                             ),
                             PopupMenuItem(
                               value: 'reverse',
-                              child: Text(context.tr('reverseResult'), style: const TextStyle(color: Colors.red)),
+                              child: Text(
+                                context.tr('reverseResult'),
+                                style: TextStyle(
+                                  color: context.appColors.error,
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -365,15 +440,26 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           const SizedBox(height: 16),
 
           // Measured Waste Section
-          Text(context.tr('materialWaste'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            context.tr('materialWaste'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 6),
           if (order.materialWaste.isEmpty)
-            Card(child: Padding(padding: const EdgeInsets.all(12), child: Text(context.tr('noData'))))
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(context.tr('noData')),
+              ),
+            )
           else
             ...order.materialWaste.map((w) {
               return Card(
                 child: ListTile(
-                  leading: const Icon(Icons.delete_outline, color: Colors.brown),
+                  leading: Icon(
+                    Icons.delete_outline,
+                    color: context.appColors.warning,
+                  ),
                   title: Text(
                     '${context.tr('measuredDamagedWeight')}: '
                     '${w.quantityBase} ${context.tr('baseUnit')}',
@@ -390,7 +476,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                           ),
                         )
                       : IconButton(
-                          icon: const Icon(Icons.undo, color: Colors.red),
+                          icon: Icon(
+                            Icons.undo,
+                            color: context.appColors.error,
+                          ),
                           tooltip: context.tr('reverseWaste'),
                           onPressed: () async {
                             final reasonController = TextEditingController();
@@ -405,14 +494,24 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                   ),
                                 ),
                                 actions: [
-                                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.tr('cancel'))),
-                                  ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: Text(context.tr('reverse'))),
+                                  TextButton(
+                                    onPressed: () => Navigator.pop(ctx, false),
+                                    child: Text(context.tr('cancel')),
+                                  ),
+                                  ElevatedButton(
+                                    onPressed: () => Navigator.pop(ctx, true),
+                                    child: Text(context.tr('reverse')),
+                                  ),
                                 ],
                               ),
                             );
-                            if (ok == true && reasonController.text.trim().isNotEmpty) {
+                            if (ok == true &&
+                                reasonController.text.trim().isNotEmpty) {
                               try {
-                                await employeeService.reverseWaste(wasteId: w.id, reason: reasonController.text.trim());
+                                await employeeService.reverseWaste(
+                                  wasteId: w.id,
+                                  reason: reasonController.text.trim(),
+                                );
                                 _fetchDetail();
                               } on ApiException catch (e) {
                                 _showError(e.message);

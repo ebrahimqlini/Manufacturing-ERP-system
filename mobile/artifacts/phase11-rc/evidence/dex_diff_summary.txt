@@ -1,0 +1,22 @@
+DEX class/method parity summary (from dexdump)
+==================================================
+Artifacts: original=base.apk, phase9=phase9-verified APK, phase11=phase11-rc candidate
+
+DEX entry SHA-256 values:
+  original classes.dex: 3d0d717c465d76fe4cf393339fa0118b67b0c0032a8803a98e9203d547c72ffe (classes=6955, parsed methods=48513)
+  original classes2.dex: 5568b3dfc64a023f951c0da26a96ae4106da81365da1c065d7f8b304174aea0a (classes=6286, parsed methods=53401)
+  phase9 classes.dex: 8f60067f8c973f97d5b7573801941ff1a6521488ce246656175563a5668bab60 (classes=6981, parsed methods=48592)
+  phase9 classes2.dex: d125d34666ad3a6f6421eb706d9802b843bbc99a372484eee9b20165f9e0ec75 (classes=6286, parsed methods=53401)
+  phase11 classes.dex: 8f60067f8c973f97d5b7573801941ff1a6521488ce246656175563a5668bab60 (classes=6981, parsed methods=48592)
+  phase11 classes2.dex: d125d34666ad3a6f6421eb706d9802b843bbc99a372484eee9b20165f9e0ec75 (classes=6286, parsed methods=53401)
+
+phase9 -> phase11 classes.dex: added_classes=0 removed_classes=0 added_methods=0 removed_methods=0
+phase9 -> phase11 classes2.dex: added_classes=0 removed_classes=0 added_methods=0 removed_methods=0
+original -> phase11 classes.dex: added_classes=26 removed_classes=0 added_methods=79 removed_methods=0
+  all added classes under Lcom/baseflow/permissionhandler/: True
+  all added methods under Lcom/baseflow/permissionhandler/: True
+original -> phase11 classes2.dex: added_classes=0 removed_classes=0 added_methods=0 removed_methods=0
+
+Conclusion: Phase 9 and Phase 11 have byte-identical DEX entries and identical parsed DEX class/method sets.
+Original -> Phase 11 DEX differences are confined to the inherited permission_handler plugin classes/methods in classes.dex;
+classes2.dex has no class/method definitions added or removed (the generated plugin registrant lives in classes2.dex).

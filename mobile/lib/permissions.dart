@@ -1,0 +1,18 @@
+enum LocalPermissions {
+  productionManage,
+  productionProgress,
+  productionComplete,
+  productionCancel,
+  purchaseManage,
+  purchaseReceive,
+  salesManage,
+  salesComplete,
+  inventoryManage,
+  financialManage,
+  adminManage,
+  employeeManage,
+  customerManage,
+  assetManage,
+  reportView,
+  systemSettings,
+}

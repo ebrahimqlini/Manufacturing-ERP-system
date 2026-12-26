@@ -1,0 +1,7 @@
+start_local=2026-12-26T20:48:15.6767103+02:00
+end_local=2026-12-26T20:51:31.3918456+02:00
+working_directory=G:\Back_end Python\Django_Projects\Manufacturing ERP system Offline First\mobile
+command=flutter build apk --release --flavor licensetest --dart-define=LEASE_ISSUER=manufacturing-erp-license-server --dart-define=LEASE_SERVER_URL=https://paperfactory-license.shares.zrok.io --dart-define=SERVER_PUBLIC_KEY_PEM=-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybg615WO2qG15dAi2chIdUFAVz0nqx+7fsMUAAfPZfw=\n-----END PUBLIC KEY----- --dart-define=SERVER_PUBLIC_KEY_SHA256=35c09f37151d7168ba17ae35dbbbed07aacc0dbf10b9365c5d2be2d7291fa64f --dart-define=LEASE_SERVER_KEY_ID=ed25519:35c09f37151d7168ba17ae35dbbbed07
+exit_code=0
+build_output=build/app/outputs/flutter-apk/app-licensetest-release.apk (66.4MB; Flutter/Gradle output)
+copied_artifact=mobile/artifacts/phase11-rc/app-licensetest-release.apk

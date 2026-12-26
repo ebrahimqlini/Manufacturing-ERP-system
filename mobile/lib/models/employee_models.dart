@@ -63,7 +63,8 @@ class EmployeeRequirement {
       plannedBase: json['planned_base']?.toString() ?? '0',
       issuedBase: json['issued_base']?.toString() ?? '0',
       remainingBase: json['remaining_base']?.toString() ?? '0',
-      availableAtSourceBase: json['available_at_source_base']?.toString() ?? '0',
+      availableAtSourceBase:
+          json['available_at_source_base']?.toString() ?? '0',
       shortageBase: json['shortage_base']?.toString() ?? '0',
     );
   }
@@ -226,11 +227,21 @@ class EmployeeProductionOrder {
       unit: json['unit'] as String? ?? '',
       plannedQuantityBase: json['planned_quantity_base']?.toString() ?? '0',
       sourceLocationId: json['source_location_id'] as int? ?? 0,
-      operations: ops.map((e) => EmployeeOperation.fromJson(e as Map<String, dynamic>)).toList(),
-      materials: mats.map((e) => EmployeeRequirement.fromJson(e as Map<String, dynamic>)).toList(),
-      results: res.map((e) => EmployeeResult.fromJson(e as Map<String, dynamic>)).toList(),
-      counters: cnt.map((e) => EmployeeCounter.fromJson(e as Map<String, dynamic>)).toList(),
-      materialWaste: wst.map((e) => EmployeeWaste.fromJson(e as Map<String, dynamic>)).toList(),
+      operations: ops
+          .map((e) => EmployeeOperation.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      materials: mats
+          .map((e) => EmployeeRequirement.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      results: res
+          .map((e) => EmployeeResult.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      counters: cnt
+          .map((e) => EmployeeCounter.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      materialWaste: wst
+          .map((e) => EmployeeWaste.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -329,9 +340,15 @@ class EmployeeMaterialsData {
     final stk = json['stock'] as List? ?? [];
 
     return EmployeeMaterialsData(
-      materials: mats.map((e) => RawMaterialItem.fromJson(e as Map<String, dynamic>)).toList(),
-      locations: locs.map((e) => StorageLocationItem.fromJson(e as Map<String, dynamic>)).toList(),
-      stock: stk.map((e) => StockBalanceItem.fromJson(e as Map<String, dynamic>)).toList(),
+      materials: mats
+          .map((e) => RawMaterialItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      locations: locs
+          .map((e) => StorageLocationItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      stock: stk
+          .map((e) => StockBalanceItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 }

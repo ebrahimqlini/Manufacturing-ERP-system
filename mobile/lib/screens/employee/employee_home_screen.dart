@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/employee_provider.dart';
-import '../../providers/locale_provider.dart';
 import '../../services/employee_service.dart';
+import '../../services/factory_subscription_access.dart';
+import '../../widgets/subscription_lock_view.dart';
+import '../login_screen.dart';
 import '../settings_screen.dart';
 import 'counter_management_screen.dart';
 import 'finished_receipt_screen.dart';
@@ -19,16 +23,46 @@ class EmployeeHomeScreen extends StatefulWidget {
   State<EmployeeHomeScreen> createState() => _EmployeeHomeScreenState();
 }
 
-class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTickerProviderStateMixin {
+class _EmployeeHomeScreenState extends State<EmployeeHomeScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  bool _checkingLock = true;
+  bool _locked = false;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<EmployeeProvider>(context, listen: false).fetchOrders();
-    });
+    _initialize();
+  }
+
+  /// Gate the online employee workspace before any business request is made.
+  /// Missing provider (unit tests, isolated widgets) keeps the pre-lock flow.
+  FactorySubscriptionAccess? _maybeAccess() {
+    try {
+      return Provider.of<FactorySubscriptionAccess>(context, listen: false);
+    } on ProviderNotFoundException {
+      return null;
+    }
+  }
+
+  Future<void> _initialize() async {
+    final access = _maybeAccess();
+    final locked = access == null ? false : await access.isLockedForEmployee();
+    if (!mounted) return;
+    if (locked) {
+      setState(() {
+        _locked = true;
+        _checkingLock = false;
+      });
+      return;
+    }
+    setState(() => _checkingLock = false);
+    // Let the first frame finish before the provider notifies listeners. This
+    // keeps the initial employee fetch out of the widget tree's build phase.
+    await Future<void>.delayed(Duration.zero);
+    if (!mounted) return;
+    Provider.of<EmployeeProvider>(context, listen: false).fetchOrders();
   }
 
   @override
@@ -40,8 +74,28 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
   @override
   Widget build(BuildContext context) {
     final auth = Provider.of<AuthProvider>(context);
-    final locale = Provider.of<LocaleProvider>(context);
+
+    if (_checkingLock) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (_locked) {
+      return RoleSubscriptionLockView(
+        messageKey: 'subscriptionLockedBodyEmployee',
+        onSignOut: () async {
+          await auth.logout();
+          if (!context.mounted) return;
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (_) => const LoginScreen()),
+            (route) => false,
+          );
+        },
+      );
+    }
+
     final employeeProvider = Provider.of<EmployeeProvider>(context);
+    final appBarForeground =
+        Theme.of(context).appBarTheme.foregroundColor ??
+        Theme.of(context).colorScheme.onPrimary;
 
     return Scaffold(
       appBar: AppBar(
@@ -51,7 +105,11 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
             Text(context.tr('appName'), style: const TextStyle(fontSize: 16)),
             Text(
               '${context.tr('roleEmployee')} - ${auth.currentUser?.displayName ?? ''}',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.normal, color: Colors.white70),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.normal,
+                color: appBarForeground.withValues(alpha: 0.8),
+              ),
             ),
           ],
         ),
@@ -62,29 +120,33 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
             onPressed: () => employeeProvider.fetchOrders(),
           ),
           IconButton(
-            icon: const Icon(Icons.language),
-            tooltip: context.tr('language'),
-            onPressed: () => locale.toggleLocale(),
-          ),
-          IconButton(
             icon: const Icon(Icons.settings),
             tooltip: context.tr('settings'),
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const SettingsScreen()),
-              );
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
             },
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: Colors.white,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white60,
+          indicatorColor: appBarForeground,
+          labelColor: appBarForeground,
+          unselectedLabelColor: appBarForeground.withValues(alpha: 0.72),
           tabs: [
-            Tab(icon: const Icon(Icons.assignment_outlined), text: context.tr('productionOrders')),
-            Tab(icon: const Icon(Icons.inventory_2_outlined), text: context.tr('materialStock')),
-            Tab(icon: const Icon(Icons.flash_on_outlined), text: context.tr('operations')),
+            Tab(
+              icon: const Icon(Icons.assignment_outlined),
+              text: context.tr('productionOrders'),
+            ),
+            Tab(
+              icon: const Icon(Icons.inventory_2_outlined),
+              text: context.tr('materialStock'),
+            ),
+            Tab(
+              icon: const Icon(Icons.flash_on_outlined),
+              text: context.tr('operations'),
+            ),
           ],
         ),
       ),
@@ -111,7 +173,11 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.error_outline, size: 48, color: Colors.red),
+              Icon(
+                Icons.error_outline,
+                size: 48,
+                color: context.appColors.error,
+              ),
               const SizedBox(height: 12),
               Text(provider.errorMessage!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
@@ -131,9 +197,18 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.done_all, size: 48, color: Colors.grey),
+            Icon(
+              Icons.done_all,
+              size: 48,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
             const SizedBox(height: 12),
-            Text(context.tr('noData'), style: const TextStyle(color: Colors.grey)),
+            Text(
+              context.tr('noData'),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       );
@@ -149,15 +224,24 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
           return Card(
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: order.isInProgress ? Colors.orange.shade100 : Colors.blue.shade100,
+                backgroundColor: order.isInProgress
+                    ? context.appColors.warningContainer
+                    : context.appColors.infoContainer,
                 child: Icon(
-                  order.isInProgress ? Icons.precision_manufacturing : Icons.pending_actions,
-                  color: order.isInProgress ? Colors.orange.shade900 : Colors.blue.shade900,
+                  order.isInProgress
+                      ? Icons.precision_manufacturing
+                      : Icons.pending_actions,
+                  color: order.isInProgress
+                      ? context.appColors.onWarningContainer
+                      : context.appColors.onInfoContainer,
                 ),
               ),
               title: Text(
                 '${order.orderNumber} - ${order.product}',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
               ),
               subtitle: Text(
                 '${context.tr('productionLine')}: ${order.productionLine} | '
@@ -182,7 +266,10 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
   }
 
   Widget _buildStockTab() {
-    final employeeService = Provider.of<EmployeeService>(context, listen: false);
+    final employeeService = Provider.of<EmployeeService>(
+      context,
+      listen: false,
+    );
 
     return FutureBuilder<EmployeeMaterialsData>(
       future: employeeService.getMaterialsData(),
@@ -191,7 +278,9 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('${context.tr('error')}: ${snapshot.error}'));
+          return Center(
+            child: Text('${context.tr('error')}: ${snapshot.error}'),
+          );
         }
         final data = snapshot.data;
         if (data == null || data.stock.isEmpty) {
@@ -225,12 +314,20 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
 
             return Card(
               child: ListTile(
-                leading: const Icon(Icons.inventory, color: Color(0xFF1E3A8A)),
-                title: Text('${material.sku} - ${material.name}'),
-                subtitle: Text('${context.tr('location')}: ${location.displayName}'),
+                leading: Icon(
+                  Icons.inventory,
+                  color: context.appColors.primary,
+                ),
+                title: Text(material.name),
+                subtitle: Text(
+                  '${context.tr('location')}: ${location.displayName}',
+                ),
                 trailing: Text(
                   '${item.quantityBase} ${item.baseUnit}',
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
                 ),
               ),
             );
@@ -248,7 +345,7 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
           icon: Icons.output,
           title: context.tr('materialIssues'),
           subtitle: context.tr('issueMaterialsSubtitle'),
-          color: Colors.blue.shade700,
+          color: context.appColors.info,
           onTap: () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const MaterialIssueScreen()),
@@ -260,7 +357,7 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
           icon: Icons.input,
           title: context.tr('finishedReceipts'),
           subtitle: context.tr('finishedReceiptsSubtitle'),
-          color: Colors.green.shade700,
+          color: context.appColors.success,
           onTap: () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const FinishedReceiptScreen()),
@@ -272,10 +369,12 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
           icon: Icons.speed,
           title: context.tr('counters'),
           subtitle: context.tr('countersSubtitle'),
-          color: Colors.amber.shade800,
+          color: context.appColors.warning,
           onTap: () {
             Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const CounterManagementScreen()),
+              MaterialPageRoute(
+                builder: (_) => const CounterManagementScreen(),
+              ),
             );
           },
         ),
@@ -308,13 +407,29 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> with SingleTick
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(subtitle, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
+              Icon(
+                Icons.arrow_forward_ios,
+                size: 14,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ],
           ),
         ),

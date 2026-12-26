@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing ERP License Admin</title>
+<style>
+:root {
+  --navy-950: #060B16;
+  --navy-900: #0B1220;
+  --navy-800: #111C33;
+  --navy-700: #1B2A47;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --surface: #F5F7FB;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --accent: #06B6D4;
+  --accent-strong: #0891B2;
+  --blue: #2563EB;
+  --danger: #DC2626;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .05);
+  --transition: 160ms ease;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  background: linear-gradient(180deg, var(--navy-900), var(--navy-950));
+  color: #CBD5E1;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand { display: flex; gap: 12px; align-items: center; color: #F8FAFC; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+.brand small {
+  display: block;
+  color: #94A3B8;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.side-nav { display: flex; flex-direction: column; gap: 4px; }
+.side-nav a {
+  color: #CBD5E1;
+  text-decoration: none;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background var(--transition), color var(--transition);
+}
+.side-nav a:hover { background: rgba(148, 163, 184, .12); color: #F8FAFC; }
+.side-nav a.active {
+  background: rgba(6, 182, 212, .14);
+  color: #E0F7FB;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.sidebar-footer .muted { color: #94A3B8; font-size: 12px; }
+.workspace { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 30px 6px;
+}
+.page-title { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.page-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+main { padding: 14px 30px 40px; max-width: 1280px; width: 100%; }
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+h1, h2, h3 { margin: 0 0 12px; letter-spacing: -.01em; }
+h2 { font-size: 17px; font-weight: 700; }
+h3 { font-size: 14px; font-weight: 700; color: var(--navy-800); }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td { padding: 10px; border-bottom: 1px solid #EEF2F7; vertical-align: top; }
+tbody tr { transition: background var(--transition); }
+tbody tr:hover { background: #F8FAFC; }
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-height: 38px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(6, 182, 212, .35);
+  outline-offset: 1px;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 16px;
+  min-height: 38px;
+  cursor: pointer;
+  background: var(--navy-900);
+  color: #F8FAFC;
+  transition: transform var(--transition), background var(--transition), opacity var(--transition);
+}
+button:hover { background: var(--navy-800); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary { background: #EEF2F7; color: var(--ink); border: 1px solid var(--border); }
+button.secondary:hover { background: #E2E8F0; }
+button.danger { background: var(--danger); color: #FFFFFF; }
+button.danger:hover { background: #B91C1C; }
+form.inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+.field-error { color: var(--danger); font-size: 11px; min-height: 13px; max-width: 240px; }
+input.invalid { border-color: var(--danger); background: #FEF2F2; }
+code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  background: #EEF2F7;
+  border-radius: 6px;
+  padding: 2px 6px;
+  word-break: break-all;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 11px;
+  font-weight: 700;
+}
+.token {
+  background: var(--navy-900);
+  color: #E2E8F0;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  word-break: break-all;
+  border: 1px solid var(--navy-700);
+}
+.token code { background: rgba(148, 163, 184, .18); color: #E2E8F0; }
+#toast {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+.toast {
+  padding: 12px 15px;
+  border-radius: 12px;
+  color: #F8FAFC;
+  background: var(--navy-800);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .25);
+  border-inline-start: 3px solid var(--accent);
+  font-size: 13px;
+}
+.toast.error { background: #7F1D1D; border-inline-start-color: #FCA5A5; }
+progress { accent-color: var(--accent); height: 8px; border-radius: 999px; }
+#factories, #releases, #factory-panel { overflow-x: auto; }
+a { color: var(--accent-strong); }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .side-nav { flex-direction: row; }
+  main { padding: 12px 14px 32px; }
+  section { padding: 16px; }
+}
+#factory-panel { margin-top: 18px; }
+#factory-panel h2 { margin-bottom: 6px; }
+.factory-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--surface) 55%, var(--card));
+}
+.factory-block h3 { margin: 0 0 12px; padding: 0; border: 0; }
+.factory-block table { margin: 6px 0 12px; }
+.factory-block .muted { margin-top: 4px; }
+#factory-panel table { margin: 8px 0 12px; }
+#factory-panel thead th { padding: 12px 10px; }
+#factory-panel tbody td { padding: 12px 10px; vertical-align: middle; }
+#factory-panel tbody td .row { gap: 10px; flex-wrap: wrap; }
+#factory-panel form.inline {
+  gap: 14px;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+#factory-panel form.inline label { flex: 1 1 160px; }
+#factory-panel form.inline button { margin-top: 2px; }
+#factory-panel .token { margin-top: 12px; }
+[data-theme="dark"] {
+  --ink: #E6EDF7;
+  --muted: #94A3B8;
+  --surface: #0B1220;
+  --card: #111C2E;
+  --border: #24344D;
+  --accent: #22D3EE;
+  --accent-strong: #67E8F9;
+  --danger: #F87171;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .28);
+}
+[data-theme="dark"] body { background: var(--surface); color: var(--ink); }
+[data-theme="dark"] .sidebar {
+  background: linear-gradient(180deg, #070D18, #04080F);
+  border-inline-end: 1px solid #1B2A47;
+}
+[data-theme="dark"] .side-nav a { color: #A9B7CC; }
+[data-theme="dark"] .side-nav a:hover { background: rgba(148, 163, 184, .14); color: #F8FAFC; }
+[data-theme="dark"] .side-nav a.active { background: rgba(34, 211, 238, .14); color: #CFFAFE; }
+[data-theme="dark"] .workspace { background: #0B1220; }
+[data-theme="dark"] section { background: var(--card); border-color: var(--border); }
+[data-theme="dark"] h3 { color: #CBD5E1; }
+[data-theme="dark"] thead th { color: #93A3B8; border-bottom-color: var(--border); }
+[data-theme="dark"] tbody td { border-bottom-color: #1E2C42; }
+[data-theme="dark"] tbody tr:hover { background: #16233A; }
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #0E1828;
+  color: var(--ink);
+  border-color: #2A3B57;
+}
+[data-theme="dark"] input.invalid { background: #2A1215; }
+[data-theme="dark"] label { color: #B6C2D6; }
+[data-theme="dark"] button { background: #1D4ED8; color: #F8FAFC; }
+[data-theme="dark"] button:hover { background: #2563EB; }
+[data-theme="dark"] button.secondary {
+  background: #182741;
+  color: #E6EDF7;
+  border-color: #2A3B57;
+}
+[data-theme="dark"] button.secondary:hover { background: #1F3152; }
+[data-theme="dark"] button.danger { background: #B91C1C; }
+[data-theme="dark"] code { background: #182741; color: #DCE6F5; }
+[data-theme="dark"] .token { background: #060D19; border-color: #22314A; }
+[data-theme="dark"] .badge { background: rgba(34, 211, 238, .16); color: #A5F3FC; }
+[data-theme="dark"] .toast { background: #182741; border-inline-start-color: var(--accent); }
+[data-theme="dark"] .toast.error { background: #4C1212; }
+[data-theme="dark"] a { color: var(--accent-strong); }
+[data-theme="dark"] progress { background: #182741; }
+.theme-toggle { min-width: 40px; padding: 6px 10px; font-size: 16px; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+<script>
+  try {
+    var savedTheme = localStorage.getItem('paperfactory-admin-theme');
+    document.documentElement.setAttribute(
+      'data-theme', savedTheme === 'dark' ? 'dark' : 'light'
+    );
+  } catch (error) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+</script>
+</head>
+<body>
+<div id="toast"></div>
+<div id="app"></div>
+<script src="/admin/static/factory_validation.js"></script>
+<script>
+const API = '/api/v1';
+let adminTheme = document.documentElement.getAttribute('data-theme') === 'dark'
+  ? 'dark'
+  : 'light';
+
+function updateThemeToggle() {
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+  const dark = adminTheme === 'dark';
+  button.textContent = dark ? '☀️' : '🌙';
+  button.setAttribute(
+    'aria-label',
+    dark ? 'Switch to light theme' : 'Switch to dark theme',
+  );
+}
+
+function toggleTheme() {
+  adminTheme = adminTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', adminTheme);
+  try {
+    localStorage.setItem('paperfactory-admin-theme', adminTheme);
+  } catch (error) {
+    // Storage can be unavailable; the in-memory choice still applies.
+  }
+  updateThemeToggle();
+}
+
+let csrf = sessionStorage.getItem('erp_csrf') || '';
+let me = null;
+let lastToken = null;
+
+const $ = (selector) => document.querySelector(selector);
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+const fmt = (value) => value ? String(value).replace('T', ' ').replace('Z', ' UTC') : '-';
+
+class ApiError extends Error {
+  constructor(status, data) { super('API error ' + status); this.status = status; this.data = data; }
+}
+
+function safeReason(error) {
+  const detail = error && error.data ? error.data.detail : null;
+  if (!detail) return error && error.status ? 'HTTP ' + error.status : 'Unexpected error';
+  if (typeof detail === 'string') return detail;
+  return detail.reason || 'Request rejected';
+}
+
+function toast(message, isError = false) {
+  const node = document.createElement('div');
+  node.className = 'toast' + (isError ? ' error' : '');
+  node.textContent = message;
+  $('#toast').appendChild(node);
+  setTimeout(() => node.remove(), 7000);
+}
+
+async function api(path, { method = 'GET', body } = {}) {
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (method !== 'GET' && csrf) headers['X-CSRF-Token'] = csrf;
+  let response;
+  try {
+    response = await fetch(API + path, {
+      method, headers, credentials: 'same-origin',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (error) {
+    throw new ApiError(0, { detail: 'Network unavailable' });
+  }
+  const text = await response.text();
+  let data = null;
+  if (text) { try { data = JSON.parse(text); } catch { data = text; } }
+  if (!response.ok) {
+    if (response.status === 401 && path !== '/admin/auth/login') {
+      me = null; csrf = ''; sessionStorage.removeItem('erp_csrf'); renderLogin();
+    }
+    throw new ApiError(response.status, data);
+  }
+  return data;
+}
+
+function signOutLocally() {
+  me = null; csrf = ''; sessionStorage.removeItem('erp_csrf'); lastToken = null;
+  renderLogin();
+}
+
+async function boot() {
+  try { me = await api('/admin/auth/me'); await renderDashboard(); }
+  catch { renderLogin(); }
+}
+
+function renderLogin() {
+  $('#app').innerHTML = `
+    <main style="max-width:440px;margin-top:8vh">
+      <section>
+        <h1>License Admin</h1>
+        <p class="muted">Sign in with your platform administrator account.</p>
+        <form class="stack" onsubmit="event.preventDefault();app.login(this)">
+          <label>Username <input name="username" autocomplete="username" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <div class="row" style="margin-top:12px"><button type="submit">Sign in</button></div>
+        </form>
+      </section>
+    </main>`;
+}
+
+async function login(form) {
+  const data = new FormData(form);
+  const button = form.querySelector('button');
+  button.disabled = true;
+  try {
+    const result = await api('/admin/auth/login', {
+      method: 'POST',
+      body: { username: data.get('username'), password: data.get('password') },
+    });
+    csrf = result.csrf_token;
+    sessionStorage.setItem('erp_csrf', csrf);
+    me = result.admin;
+    form.reset();
+    await renderDashboard();
+  } catch (error) {
+    toast(safeReason(error), true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function logout() {
+  try { await api('/admin/auth/logout', { method: 'POST' }); }
+  catch (error) { toast(safeReason(error), true); }
+  signOutLocally();
+}
+
+async function renderDashboard() {
+  $('#app').innerHTML = `
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">PF</span>
+          <div><strong>Manufacturing ERP</strong><small>License Admin</small></div></div>
+        <nav class="side-nav">
+          <a class="active" href="#factories-section">Factories</a>
+          <a href="#updates-section">App Updates</a>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="muted">${esc(me.username)}</span>
+          <button class="secondary" onclick="app.logout()">Sign out</button>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div><h1 class="page-title">Platform Admin</h1>
+            <p class="page-subtitle">Factories, devices and application releases</p></div>
+          <button id="theme-toggle" class="secondary theme-toggle" type="button"
+                  onclick="app.toggleTheme()" aria-label="Switch to dark theme">🌙</button>
+        </header>
+        <main>
+      <section id="public-key"><h2>Server signing key</h2><div class="muted">Loading…</div></section>
+      <section id="factories-section">
+        <h2>Factories</h2>
+        <form id="factory-create-form" class="inline" novalidate
+              oninput="app.validateFactoryForm()"
+              onsubmit="event.preventDefault();app.createFactory(this)">
+          <label>Username <input name="username" required maxlength="32" placeholder="factory_name">
+            <span class="field-error" data-error="username"></span></label>
+          <label>Factory name <input name="factory_name" required>
+            <span class="field-error" data-error="factory_name"></span></label>
+          <label>Email <input name="email" type="email" required>
+            <span class="field-error" data-error="email"></span></label>
+          <label>Owner name <input name="owner_name" required>
+            <span class="field-error" data-error="owner_name"></span></label>
+          <label>Phone <input name="owner_phone" required inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+            <span class="field-error" data-error="owner_phone"></span></label>
+          <button type="submit">Create factory</button>
+        </form>
+        <div id="factories">Loading…</div>
+      </section>
+      <section id="factory-panel" style="display:none"></section>
+      <section id="updates-section">
+        <h2>App Updates</h2>
+        <p class="muted">The server reads the package, version and SHA-256 from the APK itself; values entered in the browser are never trusted.</p>
+        <form id="release-upload-form" class="inline">
+          <label>APK file
+            <input type="file" name="file" required accept=".apk,application/vnd.android.package-archive" onchange="app.showSelectedApk(this)"></label>
+          <label>Channel
+            <select name="channel"><option value="test">test</option></select></label>
+          <label>Release notes
+            <input name="release_notes" maxlength="4000"></label>
+          <button type="submit" id="release-upload-button">Upload release</button>
+        </form>
+        <progress id="release-upload-progress" max="100" value="0" style="display:none; width:100%"></progress>
+        <div id="release-upload-status" class="muted"></div>
+        <div id="selected-apk" class="muted"></div>
+        <div id="release-result"></div>
+        <h3>Existing releases</h3>
+        <div id="releases">Loading…</div>
+      </section>
+      <section>
+        <h2>Change password</h2>
+        <form class="inline" onsubmit="event.preventDefault();app.changePassword(this)">
+          <label>Current password <input name="current_password" type="password" required></label>
+          <label>New password <input name="new_password" type="password" required></label>
+          <button type="submit">Change password</button>
+        </form>
+      </section>
+        </main>
+      </div>
+    </div>`;
+  const uploadForm = $('#release-upload-form');
+  if (uploadForm) {
+    uploadForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      uploadRelease(uploadForm);
+    });
+  }
+  updateThemeToggle();
+  await Promise.all([loadPublicKey(), loadFactories(), loadReleases()]);
+}
+
+async function loadPublicKey() {
+  try {
+    const data = await api('/public-key');
+    $('#public-key').innerHTML = `
+      <h2>Server signing key</h2>
+      <p>Configured: <span class="badge">${esc(data.configured)}</span>
+         Algorithm: ${esc(data.algorithm || '-')} ${esc(data.key_version || '')}</p>
+      <p>KID: <code>${esc(data.key_id || '-')}</code></p>
+      <p>SHA-256: <code>${esc(data.public_key_fingerprint_sha256 || '-')}</code></p>`;
+  } catch (error) {
+    $('#public-key').innerHTML = `<h2>Server signing key</h2><p class="muted">Unavailable: ${esc(safeReason(error))}</p>`;
+  }
+}
+
+async function loadFactories() {
+  try {
+    const data = await api('/admin/factories');
+    const rows = data.items.map((factory) => `
+      <tr>
+        <td>${factory.id}</td>
+        <td>${esc(factory.username)}</td>
+        <td>${esc(factory.factory_name)}</td>
+        <td>${esc(factory.status)}</td>
+        <td>${esc(factory.email || '-')}</td>
+        <td class="row">
+          <button class="secondary" onclick="app.openFactory(${factory.id})">Manage</button>
+          ${factory.status === 'active'
+            ? `<button class="secondary" onclick="app.setFactoryStatus(${factory.id},'deactivate')">Deactivate</button>`
+            : `<button class="secondary" onclick="app.setFactoryStatus(${factory.id},'activate')">Activate</button>`}
+        </td>
+      </tr>`).join('');
+    $('#factories').innerHTML = `
+      <table><thead><tr><th>ID</th><th>Username</th><th>Name</th><th>Status</th><th>Email</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="6">No factories yet.</td></tr>'}</tbody></table>`;
+  } catch (error) {
+    $('#factories').innerHTML = `<p class="muted">Could not load factories: ${esc(safeReason(error))}</p>`;
+  }
+}
+
+async function createFactory(form) {
+  const errors = validateFactoryForm();
+  if (Object.keys(errors).length) {
+    toast('Fix the highlighted fields before submitting', true);
+    return;
+  }
+  const data = new FormData(form);
+  const body = { username: data.get('username'), factory_name: data.get('factory_name') };
+  for (const key of ['email', 'owner_name', 'owner_phone']) {
+    if (data.get(key)) body[key] = data.get(key);
+  }
+  try {
+    await api('/admin/factories', { method: 'POST', body });
+    form.reset();
+    renderFactoryErrors({});
+    toast('Factory created');
+    await loadFactories();
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+async function setFactoryStatus(id, action) {
+  try {
+    await api(`/admin/factories/${id}/${action}`, { method: 'POST' });
+    toast('Factory updated');
+    await loadFactories();
+    const panel = $('#factory-panel');
+    if (panel.dataset.id === String(id)) await openFactory(id);
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+function closeFactory() {
+  lastToken = null;
+  const panel = $('#factory-panel');
+  panel.style.display = 'none';
+  panel.innerHTML = '';
+  delete panel.dataset.id;
+}
+
+async function openFactory(id) {
+  const panel = $('#factory-panel');
+  panel.style.display = 'block';
+  panel.dataset.id = String(id);
+  try {
+    const [factory, subscriptions, devices, tokens] = await Promise.all([
+      api(`/admin/factories/${id}`),
+      api(`/admin/factories/${id}/subscriptions`),
+      api(`/admin/factories/${id}/devices`),
+      api(`/admin/factories/${id}/enrollment-tokens`),
+    ]);
+
+    const subscriptionRows = subscriptions.items.map((sub) => `
+      <tr>
+        <td>${sub.id}</td>
+        <td>${esc(sub.starts_on)} → ${esc(sub.ends_on)}</td>
+        <td>${sub.max_devices}</td>
+        <td>${esc(sub.status)} / ${esc(sub.effective_status)}</td>
+        <td class="row">
+          <input type="date" id="renew-${sub.id}" style="width:140px">
+          <button class="secondary" onclick="app.renewSubscription(${sub.id})">Renew</button>
+          <button class="danger" onclick="app.cancelSubscription(${sub.id})">Cancel</button>
+        </td>
+      </tr>`).join('');
+
+    const deviceRows = devices.items.map((device) => `
+      <tr>
+        <td>${device.id}</td>
+        <td><code>${esc(device.device_fingerprint.slice(0, 24))}…</code></td>
+        <td>${esc(device.status)}</td>
+        <td>${esc(device.platform || '-')}</td>
+        <td>${fmt(device.first_seen_at)}</td>
+        <td>${fmt(device.last_validated_at)}</td>
+        <td>${device.revoked_at ? fmt(device.revoked_at) : '-'}</td>
+        <td>${device.status === 'active'
+          ? `<button class="danger" onclick="app.revokeDevice(${id},${device.id})">Revoke Device</button>`
+          : ''}</td>
+      </tr>`).join('');
+
+    const tokenRows = tokens.items.map((token) => `
+      <tr>
+        <td>${token.id}</td>
+        <td>${esc(token.status)}</td>
+        <td>${fmt(token.expires_at)}</td>
+        <td>${fmt(token.used_at)}</td>
+        <td>${token.status === 'active'
+          ? `<button class="danger" onclick="app.revokeToken(${token.id})">Revoke</button>`
+          : ''}</td>
+      </tr>`).join('');
+
+    panel.innerHTML = `      <div class="row" style="justify-content:space-between">
+        <h2>${esc(factory.username)} <span class="muted">#${factory.id} · ${esc(factory.status)}</span></h2>
+        <button class="secondary" onclick="app.closeFactory()">Close</button>
+      </div>
+      <p class="muted">${esc(factory.factory_name)} · ${esc(factory.email || 'no email')}</p>
+
+      <div class="factory-block">
+      <h3>Subscriptions</h3>
+      <table><thead><tr><th>ID</th><th>Period</th><th>Max devices</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${subscriptionRows || '<tr><td colspan="5">No subscription periods.</td></tr>'}</tbody></table>
+      <form class="inline" onsubmit="event.preventDefault();app.createSubscription(this, ${id})">
+        <label>Starts on <input type="date" name="starts_on" required></label>
+        <label>Ends on <input type="date" name="ends_on" required></label>
+        <label>Max devices <input type="number" name="max_devices" min="1" value="1"></label>
+        <label>Plan <input name="plan_code" value="standard"></label>
+        <button type="submit">Add subscription</button>
+      </form>
+
+      </div>
+
+      <div class="factory-block">
+      <h3 id="devices-section">Devices</h3>
+      <table><thead><tr><th>ID</th><th>Fingerprint</th><th>Status</th><th>Platform</th><th>Registered</th><th>Last validated</th><th>Revoked</th><th></th></tr></thead>
+      <tbody>${deviceRows || '<tr><td colspan="8">No devices. The Revoke Device button appears only for active devices.</td></tr>'}</tbody></table>
+
+      </div>
+
+      <div class="factory-block">
+      <h3>Enrollment tokens</h3>
+      ${lastToken ? `<div class="token"><strong>Enrollment token (shown once):</strong><br>${esc(lastToken)}
+        <div class="row" style="margin-top:8px"><button class="secondary" onclick="app.copyToken()">Copy</button>
+        <button class="secondary" onclick="app.clearToken()">Hide</button></div></div>` : ''}
+      <table><thead><tr><th>ID</th><th>Status</th><th>Expires</th><th>Used</th><th></th></tr></thead>
+      <tbody>${tokenRows || '<tr><td colspan="5">No enrollment tokens.</td></tr>'}</tbody></table>
+      <form class="inline" onsubmit="event.preventDefault();app.createToken(this, ${id})">
+        <label>Expires in minutes <input type="number" name="expires_in_minutes" min="1" max="1440" placeholder="60"></label>
+        <button type="submit">Issue token</button>
+      </form></div>`;
+    panel.scrollIntoView({ block: 'start' });
+  } catch (error) {
+    panel.innerHTML = `<p class="muted">Could not load factory: ${esc(safeReason(error))}</p>`;
+  }
+}
+
+async function createSubscription(form, factoryId) {
+  const data = new FormData(form);
+  try {
+    await api('/admin/subscriptions', {
+      method: 'POST',
+      body: {
+        factory_account_id: factoryId,
+        starts_on: data.get('starts_on'),
+        ends_on: data.get('ends_on'),
+        max_devices: Number(data.get('max_devices') || 1),
+        plan_code: data.get('plan_code') || 'standard',
+      },
+    });
+    toast('Subscription created');
+    await openFactory(factoryId);
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+async function renewSubscription(subscriptionId) {
+  const input = document.getElementById('renew-' + subscriptionId);
+  const endsOn = input && input.value;
+  if (!endsOn) { toast('Choose the new end date first', true); return; }
+  try {
+    await api(`/admin/subscriptions/${subscriptionId}/renew`, { method: 'POST', body: { ends_on: endsOn } });
+    toast('Subscription renewed');
+    const factoryId = $('#factory-panel').dataset.id;
+    if (factoryId) await openFactory(Number(factoryId));
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+async function cancelSubscription(subscriptionId) {
+  if (!confirm('Cancel this subscription period?')) return;
+  try {
+    await api(`/admin/subscriptions/${subscriptionId}/cancel`, {
+      method: 'POST', body: { reason: 'cancelled from admin UI' },
+    });
+    toast('Subscription cancelled');
+    const factoryId = $('#factory-panel').dataset.id;
+    if (factoryId) await openFactory(Number(factoryId));
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+async function revokeDevice(factoryId, deviceId) {
+  if (!confirm('Revoke this device? It will be blocked after its next successful server communication; until then its signed Lease remains valid until expiry.')) return;
+  try {
+    await api(`/admin/factories/${factoryId}/devices/${deviceId}/revoke`, { method: 'POST' });
+    toast('Device revoked');
+    await openFactory(factoryId);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 409) {
+      toast('Device is already revoked');
+      await openFactory(factoryId);
+      return;
+    }
+    toast(safeReason(error), true);
+  }
+}
+
+async function createToken(form, factoryId) {
+  const minutes = Number(new FormData(form).get('expires_in_minutes') || 0);
+  try {
+    const created = await api(`/admin/factories/${factoryId}/enrollment-tokens`, {
+      method: 'POST',
+      body: minutes > 0 ? { expires_in_minutes: minutes } : {},
+    });
+    lastToken = created.token || null;
+    toast('Enrollment token issued');
+    await openFactory(factoryId);
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+async function revokeToken(tokenId) {
+  if (!confirm('Revoke this enrollment token?')) return;
+  try {
+    await api(`/admin/enrollment-tokens/${tokenId}/revoke`, { method: 'POST' });
+    toast('Enrollment token revoked');
+    const factoryId = $('#factory-panel').dataset.id;
+    if (factoryId) await openFactory(Number(factoryId));
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+function copyToken() {
+  if (!lastToken) return;
+  navigator.clipboard?.writeText(lastToken);
+  toast('Token copied');
+}
+
+function clearToken() {
+  lastToken = null;
+  const factoryId = $('#factory-panel').dataset.id;
+  if (factoryId) openFactory(Number(factoryId));
+}
+
+async function changePassword(form) {
+  const data = new FormData(form);
+  try {
+    await api('/admin/auth/change-password', {
+      method: 'POST',
+      body: {
+        current_password: data.get('current_password'),
+        new_password: data.get('new_password'),
+      },
+    });
+    form.reset();
+    toast('Password changed. Sign in again.');
+    signOutLocally();
+  } catch (error) { toast(safeReason(error), true); }
+}
+
+function renderFactoryErrors(errors) {
+  document.querySelectorAll('[data-error]').forEach((node) => {
+    const message = errors[node.dataset.error] || '';
+    node.textContent = message;
+    const input = node.closest('label')?.querySelector('input');
+    if (input) input.classList.toggle('invalid', Boolean(message));
+  });
+}
+
+function validateFactoryForm() {
+  const form = document.querySelector('#factory-create-form');
+  if (!form) return {};
+  const data = new FormData(form);
+  const errors = FactoryValidation.validateFactoryInput({
+    username: data.get('username'),
+    factory_name: data.get('factory_name'),
+    owner_name: data.get('owner_name'),
+    email: data.get('email'),
+    owner_phone: data.get('owner_phone'),
+  });
+  renderFactoryErrors(errors);
+  return errors;
+}
+
+function showSelectedApk(input) {
+  const file = input.files && input.files[0];
+  const node = $('#selected-apk');
+  if (!node) return;
+  node.textContent = file
+    ? `${file.name} · ${(file.size / 1048576).toFixed(1)} MB (SHA-256 is computed by the server)`
+    : '';
+}
+
+function releaseRow(release) {
+  const action = release.status === 'draft'
+    ? `<button class="secondary" onclick="app.publishRelease(${release.id})">Publish</button>`
+    : release.status === 'published'
+      ? `<button class="danger" onclick="app.withdrawRelease(${release.id})">Withdraw</button>`
+      : '';
+  return `<tr>
+    <td>${release.id}</td>
+    <td>${esc(release.package_id)}</td>
+    <td>${esc(release.version_name)}</td>
+    <td>${release.version_code}</td>
+    <td>${esc(release.channel)}</td>
+    <td>${esc(release.status)}</td>
+    <td>${esc(release.created_at || '-')}</td>
+    <td>${esc(release.published_at || '-')}</td>
+    <td>${Math.round(release.file_size / 1024)} KB</td>
+    <td><code>${esc((release.sha256 || '').slice(0, 16))}…</code></td>
+    <td>${action}</td>
+  </tr>`;
+}
+
+async function loadReleases() {
+  const target = $('#releases');
+  if (!target) return;
+  try {
+    const data = await api('/admin/updates/releases');
+    const rows = data.items.map(releaseRow).join('');
+    target.innerHTML = `<table><thead><tr><th>ID</th><th>Package</th><th>Version</th><th>Code</th><th>Channel</th><th>Status</th><th>Created</th><th>Published</th><th>Size</th><th>SHA-256</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="11">No releases yet.</td></tr>'}</tbody></table>`;
+  } catch (error) {
+    target.innerHTML = `<p class="muted">Could not load releases: ${esc(safeReason(error))}</p>`;
+  }
+}
+
+function uploadRelease(form) {
+  const fileInput = form.querySelector('input[name="file"]');
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  const button = $('#release-upload-button');
+  const progress = $('#release-upload-progress');
+  const statusNode = $('#release-upload-status');
+  if (!file) {
+    toast('Choose an APK file first', true);
+    return;
+  }
+  if (button.disabled) return;
+  if (!csrf) {
+    toast('Your session has no CSRF token; sign in again.', true);
+    return;
+  }
+
+  const data = new FormData();
+  data.append('file', file);
+  data.append('channel', form.querySelector('select[name="channel"]').value);
+  data.append('release_notes', form.querySelector('input[name="release_notes"]').value);
+
+  const request = new XMLHttpRequest();
+  request.open('POST', API + '/admin/updates/releases');
+  request.withCredentials = true;
+  request.setRequestHeader('X-CSRF-Token', csrf);
+
+  button.disabled = true;
+  if (progress) { progress.style.display = 'block'; progress.value = 0; }
+  if (statusNode) statusNode.textContent = 'Uploading…';
+
+  request.upload.onprogress = (event) => {
+    if (!event.lengthComputable) return;
+    const percent = Math.round((event.loaded / event.total) * 100);
+    if (progress) progress.value = percent;
+    if (statusNode) statusNode.textContent = `Uploading… ${percent}%`;
+  };
+
+  request.onerror = () => {
+    button.disabled = false;
+    if (progress) progress.style.display = 'none';
+    if (statusNode) statusNode.textContent = '';
+    toast('Network error during upload', true);
+  };
+
+  request.onload = () => {
+    button.disabled = false;
+    if (progress) progress.style.display = 'none';
+    if (statusNode) statusNode.textContent = '';
+    let result = null;
+    try {
+      result = request.responseText ? JSON.parse(request.responseText) : null;
+    } catch (error) {
+      result = null;
+    }
+    if (request.status === 401) {
+      toast('Session expired. Sign in again.', true);
+      renderLogin();
+      return;
+    }
+    if (request.status < 200 || request.status >= 300) {
+      const detail = result && result.detail;
+      const reason = typeof detail === 'string'
+        ? detail
+        : (detail && (detail.reason || detail.message)) || ('HTTP ' + request.status);
+      toast(reason, true);
+      return;
+    }
+    if (!result || !result.id) {
+      toast('Unexpected server response', true);
+      return;
+    }
+    form.reset();
+    $('#selected-apk').textContent = '';
+    $('#release-result').innerHTML = `<div class="token"><strong>Uploaded as draft #${result.id}</strong><br>
+      ${esc(result.package_id)} · ${esc(result.version_name)} (${result.version_code}) · ${esc(result.channel)}<br>
+      SHA-256: <code>${esc(result.sha256)}</code> · ${Math.round(result.file_size / 1024)} KB</div>`;
+    toast('Release uploaded as a draft');
+    loadReleases();
+  };
+
+  request.send(data);
+}
+
+async function publishRelease(id) {
+  if (!confirm(`Publish release #${id}? It becomes the latest update for its channel.`)) return;
+  try {
+    await api(`/admin/updates/releases/${id}/publish`, { method: 'POST' });
+    toast('Release published');
+    await loadReleases();
+  } catch (error) {
+    toast(safeReason(error), true);
+  }
+}
+
+async function withdrawRelease(id) {
+  if (!confirm(`Withdraw release #${id}? Clients will no longer receive it.`)) return;
+  try {
+    await api(`/admin/updates/releases/${id}/withdraw`, { method: 'POST' });
+    toast('Release withdrawn');
+    await loadReleases();
+  } catch (error) {
+    toast(safeReason(error), true);
+  }
+}
+
+window.app = {
+  login, logout, createFactory, setFactoryStatus, openFactory, closeFactory,
+  createSubscription, renewSubscription, cancelSubscription, revokeDevice,
+  createToken, revokeToken, copyToken, clearToken, changePassword,
+  validateFactoryForm, uploadRelease, publishRelease, withdrawRelease,
+  showSelectedApk, toggleTheme,
+};
+
+boot();
+</script>
+</body>
+</html>

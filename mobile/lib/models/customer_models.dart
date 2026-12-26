@@ -4,6 +4,8 @@ class CustomerProfile {
   final String nameEn;
   final String contactPerson;
   final String phone;
+  final String whatsapp;
+  final bool whatsappSameAsPhone;
   final String email;
   final String address;
   final bool active;
@@ -14,6 +16,8 @@ class CustomerProfile {
     required this.nameEn,
     required this.contactPerson,
     required this.phone,
+    required this.whatsapp,
+    required this.whatsappSameAsPhone,
     required this.email,
     required this.address,
     required this.active,
@@ -26,10 +30,74 @@ class CustomerProfile {
       nameEn: json['name_en'] as String? ?? '',
       contactPerson: json['contact_person'] as String? ?? '',
       phone: json['phone'] as String? ?? '',
+      whatsapp: json['whatsapp'] as String? ?? '',
+      whatsappSameAsPhone: json['whatsapp_same_as_phone'] as bool? ?? true,
       email: json['email'] as String? ?? '',
       address: json['address'] as String? ?? '',
       active: json['active'] as bool? ?? false,
     );
+  }
+}
+
+/// A commercial delivery destination owned by the customer (branch/warehouse).
+class CustomerDeliveryLocation {
+  final int id;
+  final String name;
+  final String governorate;
+  final String district;
+  final String streetBuilding;
+  final String deliveryPhone;
+  final String notes;
+  final bool active;
+
+  const CustomerDeliveryLocation({
+    required this.id,
+    required this.name,
+    required this.governorate,
+    required this.district,
+    required this.streetBuilding,
+    required this.deliveryPhone,
+    required this.notes,
+    required this.active,
+  });
+
+  factory CustomerDeliveryLocation.fromJson(Map<String, dynamic> json) {
+    return CustomerDeliveryLocation(
+      id: json['id'] as int? ?? 0,
+      name: json['name'] as String? ?? '',
+      governorate: json['governorate'] as String? ?? '',
+      district: json['district'] as String? ?? '',
+      streetBuilding: json['street_building'] as String? ?? '',
+      deliveryPhone: json['delivery_phone'] as String? ?? '',
+      notes: json['notes'] as String? ?? '',
+      active: json['active'] as bool? ?? true,
+    );
+  }
+
+  Map<String, dynamic> toCreateJson() {
+    return {
+      'name': name,
+      'governorate': governorate,
+      'district': district,
+      'street_building': streetBuilding,
+      'delivery_phone': deliveryPhone,
+      'notes': notes,
+      'active': active,
+    };
+  }
+
+  /// Full update payload used by the edit form. The backend PATCH endpoint
+  /// accepts all editable address fields, not just `active`.
+  Map<String, dynamic> toUpdateJson() {
+    return {
+      'name': name,
+      'governorate': governorate,
+      'district': district,
+      'street_building': streetBuilding,
+      'delivery_phone': deliveryPhone,
+      'notes': notes,
+      'active': active,
+    };
   }
 }
 
@@ -96,7 +164,9 @@ class CustomerProduct {
       referencePriceUnit: refPriceObj?['unit']?['name_ar'] as String?,
       baseUnitId: baseUomObj?['id'] as int? ?? 0,
       baseUnit: baseUomObj?['code'] as String? ?? '',
-      units: unitsList.map((e) => CustomerUnit.fromJson(e as Map<String, dynamic>)).toList(),
+      units: unitsList
+          .map((e) => CustomerUnit.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 }
@@ -111,6 +181,11 @@ class CustomerOrderSummary {
   final String shipmentStateDisplay;
   final String pricingStatus;
   final String? customerReference;
+  final int? deliveryLocationId;
+  final String deliveryLocationName;
+  final String deliveryGovernorate;
+  final String deliveryDistrict;
+  final String deliveryStreetBuilding;
   final String orderedValue;
   final String shippedValue;
   final int lineCount;
@@ -127,6 +202,11 @@ class CustomerOrderSummary {
     required this.shipmentStateDisplay,
     required this.pricingStatus,
     this.customerReference,
+    this.deliveryLocationId,
+    required this.deliveryLocationName,
+    required this.deliveryGovernorate,
+    required this.deliveryDistrict,
+    required this.deliveryStreetBuilding,
     required this.orderedValue,
     required this.shippedValue,
     required this.lineCount,
@@ -146,7 +226,13 @@ class CustomerOrderSummary {
       shipmentStateDisplay: json['shipment_state_display'] as String? ?? '',
       pricingStatus: json['pricing_status'] as String? ?? '',
       customerReference: json['customer_reference'] as String?,
-      orderedValue: json['ordered_value']?.toString() ??
+      deliveryLocationId: json['delivery_location_id'] as int?,
+      deliveryLocationName: json['delivery_location_name'] as String? ?? '',
+      deliveryGovernorate: json['delivery_governorate'] as String? ?? '',
+      deliveryDistrict: json['delivery_district'] as String? ?? '',
+      deliveryStreetBuilding: json['delivery_street_building'] as String? ?? '',
+      orderedValue:
+          json['ordered_value']?.toString() ??
           json['total_amount']?.toString() ??
           '0.00',
       shippedValue: json['shipped_value']?.toString() ?? '0.00',

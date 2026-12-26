@@ -1,0 +1,344 @@
+ M .env.example
+ M .gitignore
+ M API.md
+ M DECISIONS.md
+ M IMPLEMENTATION_STATUS.md
+ M PROMPT_SPECS.md
+ M README.md
+ M TODO.md
+ M api/serializers.py
+ M api/tests.py
+ M api/urls.py
+ M api/views.py
+ M config/settings.py
+ M core/tests.py
+ M costing/admin.py
+ M costing/models.py
+ M costing/profit_services.py
+ M costing/services.py
+ M costing/tests.py
+ M costing/tests_concurrency.py
+ M costing/tests_last_purchase_cost.py
+ M costing/tests_profit.py
+ M costing/tests_yield_scrap.py
+ M costing/views.py
+ M manage.py
+ M manufacturing/services.py
+ M manufacturing/tests.py
+ M manufacturing/views.py
+ M mobile/README.md
+ M mobile/android/app/build.gradle.kts
+ M mobile/android/app/src/main/AndroidManifest.xml
+ M mobile/android/app/src/main/kotlin/com/paperfactory/erp/paper_factory_mobile/MainActivity.kt
+ M mobile/lib/config/api_config.dart
+ M mobile/lib/config/app_theme.dart
+ M mobile/lib/l10n/app_localizations.dart
+ M mobile/lib/l10n/ar.dart
+ M mobile/lib/l10n/en.dart
+ M mobile/lib/main.dart
+ M mobile/lib/models/customer_models.dart
+ M mobile/lib/models/employee_models.dart
+ M mobile/lib/models/owner_models.dart
+ M mobile/lib/models/user_model.dart
+ M mobile/lib/providers/auth_provider.dart
+ M mobile/lib/providers/employee_provider.dart
+ M mobile/lib/providers/locale_provider.dart
+ M mobile/lib/screens/customer/create_order_request_screen.dart
+ M mobile/lib/screens/customer/customer_home_screen.dart
+ M mobile/lib/screens/employee/counter_management_screen.dart
+ M mobile/lib/screens/employee/employee_home_screen.dart
+ M mobile/lib/screens/employee/finished_receipt_screen.dart
+ M mobile/lib/screens/employee/material_issue_screen.dart
+ M mobile/lib/screens/employee/order_detail_screen.dart
+ M mobile/lib/screens/employee/record_progress_dialog.dart
+ M mobile/lib/screens/employee/record_result_dialog.dart
+ M mobile/lib/screens/employee/record_waste_dialog.dart
+ M mobile/lib/screens/login_screen.dart
+ M mobile/lib/screens/owner/owner_costing_screen.dart
+ M mobile/lib/screens/owner/owner_home_screen.dart
+ M mobile/lib/screens/owner/owner_inventory_screen.dart
+ M mobile/lib/screens/settings_screen.dart
+ M mobile/lib/screens/splash_screen.dart
+ M mobile/lib/services/api_client.dart
+ M mobile/lib/services/auth_service.dart
+ M mobile/lib/services/customer_service.dart
+ M mobile/lib/services/employee_service.dart
+ M mobile/lib/services/owner_service.dart
+ M mobile/lib/services/storage_service.dart
+ M mobile/lib/services/token_store.dart
+ M mobile/linux/flutter/generated_plugin_registrant.cc
+ M mobile/linux/flutter/generated_plugins.cmake
+ M mobile/macos/Flutter/GeneratedPluginRegistrant.swift
+ M mobile/pubspec.lock
+ M mobile/pubspec.yaml
+ M mobile/test/api_url_normalization_test.dart
+ M mobile/test/auth_and_routing_test.dart
+ M mobile/test/employee_service_test.dart
+ M mobile/test/localization_test.dart
+ M mobile/test/model_parsing_test.dart
+ M mobile/test/owner_and_customer_service_test.dart
+ M mobile/test/widget_test.dart
+ M mobile/windows/flutter/generated_plugin_registrant.cc
+ M mobile/windows/flutter/generated_plugins.cmake
+ M reports/services.py
+ M reports/tests.py
+ M sales/admin.py
+ M sales/forms.py
+ M sales/models.py
+ M sales/services.py
+ M sales/tests.py
+ M templates/costing/expense_list.html
+ M templates/costing/order_breakdown.html
+ M templates/costing/period_compare.html
+ M templates/costing/period_detail.html
+ M templates/costing/period_list.html
+ M templates/costing/product_breakdown.html
+ M templates/costing/profit_period_list.html
+ M templates/reports/costing.html
+ M templates/reports/profit.html
+?? OFFLINE_FIRST_ARCHITECTURE.md
+?? api/invitations_api.py
+?? api/profile_api.py
+?? core/admin.py
+?? core/migrations/
+?? core/models.py
+?? costing/migrations/0016_remove_water_categories.py
+?? costing/migrations/0017_monthlyexpense_profit_treatment.py
+?? costing/tests_migrations.py
+?? delete
+?? docs/
+?? invitations/
+?? license_server_v2/
+?? mobile/IMPLEMENTATION_SUMMARY.md
+?? mobile/analyze_output.txt
+?? mobile/android/PHASE_5B-1_IMPLEMENTATION_MANIFEST.md
+?? mobile/android/PHASE_5B-1_SUMMARY_REPORT.md
+?? mobile/android/app/src/androidTest/
+?? mobile/android/app/src/main/kotlin/com/paperfactory/erp/paper_factory_mobile/apkupdate/
+?? mobile/android/app/src/main/kotlin/com/paperfactory/erp/paper_factory_mobile/devicekey/
+?? mobile/android/app/src/main/res/xml/
+?? mobile/android/app/src/test/
+?? mobile/artifacts/
+?? mobile/attr_test.txt
+?? mobile/concurrency_test.txt
+?? mobile/integration_test/
+?? mobile/lib/config/app_dark_theme.dart
+?? mobile/lib/config/design_tokens.dart
+?? mobile/lib/config/drive_config.dart
+?? mobile/lib/config/entitlement_config.dart
+?? mobile/lib/config/lease_trust_config.dart
+?? mobile/lib/config/license_config.dart
+?? mobile/lib/data/
+?? mobile/lib/l10n/error_text.dart
+?? mobile/lib/models/invitation_models.dart
+?? mobile/lib/models/license_lease.dart
+?? mobile/lib/permissions.dart
+?? mobile/lib/providers/admin_provider.dart
+?? mobile/lib/providers/owner_session_provider.dart
+?? mobile/lib/providers/theme_mode_provider.dart
+?? mobile/lib/screens/admin/
+?? mobile/lib/screens/customer/customer_catalog_screen.dart
+?? mobile/lib/screens/customer/customer_delivery_locations_screen.dart
+?? mobile/lib/screens/employee/employee_local_home_screen.dart
+?? mobile/lib/screens/employee/employee_local_order_screen.dart
+?? mobile/lib/screens/license/
+?? mobile/lib/screens/local_account_login_screen.dart
+?? mobile/lib/screens/owner/finance_screen.dart
+?? mobile/lib/screens/owner/local_master_data_screen.dart
+?? mobile/lib/screens/owner/local_operations_screen.dart
+?? mobile/lib/screens/owner/local_purchasing_screen.dart
+?? mobile/lib/screens/owner/local_reports_screen.dart
+?? mobile/lib/screens/owner/owner_account_creation_screen.dart
+?? mobile/lib/screens/owner/owner_account_screen.dart
+?? mobile/lib/screens/owner/owner_backup_screen.dart
+?? mobile/lib/screens/owner/owner_employees_screen.dart
+?? mobile/lib/screens/owner/owner_factory_profile_screen.dart
+?? mobile/lib/screens/owner/owner_invitations_screen.dart
+?? mobile/lib/screens/owner/owner_local_login_screen.dart
+?? mobile/lib/screens/owner/owner_subscription_screen.dart
+?? mobile/lib/screens/owner/owner_team_screen.dart
+?? mobile/lib/screens/register_screen.dart
+?? mobile/lib/services/app_update_platform.dart
+?? mobile/lib/services/app_update_service.dart
+?? mobile/lib/services/auto_sync_retry.dart
+?? mobile/lib/services/auto_sync_scheduler.dart
+?? mobile/lib/services/auto_sync_service.dart
+?? mobile/lib/services/backup_key_service.dart
+?? mobile/lib/services/backup_transfer_service.dart
+?? mobile/lib/services/clock.dart
+?? mobile/lib/services/device_identity.dart
+?? mobile/lib/services/device_key_service.dart
+?? mobile/lib/services/drive_auth_android_platform.dart
+?? mobile/lib/services/drive_backup_service.dart
+?? mobile/lib/services/drive_restore_service.dart
+?? mobile/lib/services/entitlement_crypto.dart
+?? mobile/lib/services/factory_binding_store.dart
+?? mobile/lib/services/factory_subscription_access.dart
+?? mobile/lib/services/lease_activation_controller.dart
+?? mobile/lib/services/lease_activation_service.dart
+?? mobile/lib/services/lease_authorization.dart
+?? mobile/lib/services/lease_clock.dart
+?? mobile/lib/services/lease_error.dart
+?? mobile/lib/services/lease_http_transport.dart
+?? mobile/lib/services/lease_revalidation_lock.dart
+?? mobile/lib/services/lease_runtime.dart
+?? mobile/lib/services/lease_server_api.dart
+?? mobile/lib/services/lease_status_service.dart
+?? mobile/lib/services/lease_store.dart
+?? mobile/lib/services/lease_verifier.dart
+?? mobile/lib/services/license_revalidation.dart
+?? mobile/lib/services/license_revocation_marker.dart
+?? mobile/lib/services/license_service.dart
+?? mobile/lib/services/local_authorization.dart
+?? mobile/lib/services/local_backup_service.dart
+?? mobile/lib/services/local_backup_storage.dart
+?? mobile/lib/services/local_identity_service.dart
+?? mobile/lib/services/local_permissions.dart
+?? mobile/lib/services/owner_account_service.dart
+?? mobile/lib/services/platform_admin_service.dart
+?? mobile/lib/services/product_image_service.dart
+?? mobile/lib/services/revocation_proof_verifier.dart
+?? mobile/lib/services/secret_store.dart
+?? mobile/lib/services/server_key_store.dart
+?? mobile/lib/services/subscription_authority.dart
+?? mobile/lib/services/subscription_clock_integrity.dart
+?? mobile/lib/services/subscription_policy.dart
+?? mobile/lib/validation/
+?? mobile/lib/widgets/
+?? mobile/pl_test.txt
+?? mobile/plugins/
+?? mobile/recovery_safety_20261226/
+?? mobile/repo_test.txt
+?? mobile/repo_test2.txt
+?? mobile/search_temp.txt
+?? mobile/temp.txt
+?? mobile/test/actor_attribution_test.dart
+?? mobile/test/auto_sync_database_lifecycle_test.dart
+?? mobile/test/auto_sync_schedule_test.dart
+?? mobile/test/backup_restore_regression_test.dart
+?? mobile/test/backup_transfer_test.dart
+?? mobile/test/cashbox_and_settlements_test.dart
+?? mobile/test/config/
+?? mobile/test/contact_validation_test.dart
+?? mobile/test/customer_delivery_locations_screen_test.dart
+?? mobile/test/employee_production_line_parity_test.dart
+?? mobile/test/execution2_gap_closure_test.dart
+?? mobile/test/fiber_leftover_and_lock_test.dart
+?? mobile/test/finance_screen_test.dart
+?? mobile/test/finance_workflow_test.dart
+?? mobile/test/helpers/
+?? mobile/test/local_business_repository_test.dart
+?? mobile/test/local_business_workflows_test.dart
+?? mobile/test/local_costing_workflows_test.dart
+?? mobile/test/local_master_data_screen_test.dart
+?? mobile/test/local_master_data_test.dart
+?? mobile/test/local_operations_screen_test.dart
+?? mobile/test/local_purchasing_screen_test.dart
+?? mobile/test/local_purchasing_test.dart
+?? mobile/test/local_reports_screen_test.dart
+?? mobile/test/local_reports_test.dart
+?? mobile/test/local_security_test.dart
+?? mobile/test/local_team_and_drive_test.dart
+?? mobile/test/offline_startup_test.dart
+?? mobile/test/owner_account_screen_test.dart
+?? mobile/test/owner_password_recovery_screen_test.dart
+?? mobile/test/phase61_migration_verification_test.dart
+?? mobile/test/portable_backup_and_drive_restore_test.dart
+?? mobile/test/production_line_offline_parity_test.dart
+?? mobile/test/providers/
+?? mobile/test/purchasing_audit_actor_test.dart
+?? mobile/test/purchasing_authorization_test.dart
+?? mobile/test/purchasing_receipt_concurrency_test.dart
+?? mobile/test/registration_and_invitations_test.dart
+?? mobile/test/schema_phone_baseline_test.dart
+?? mobile/test/screens/
+?? mobile/test/services/
+?? mobile/test/settings_screen_drive_card_test.dart
+?? mobile/test/subscription_repository_lock_test.dart
+?? mobile/test_compiling.txt
+?? mobile/test_concurrency.txt
+?? mobile/test_head.txt
+?? mobile/test_output.txt
+?? mobile/test_output10.txt
+?? mobile/test_output11.txt
+?? mobile/test_output12.txt
+?? mobile/test_output13.txt
+?? mobile/test_output14.txt
+?? mobile/test_output15.txt
+?? mobile/test_output16.txt
+?? mobile/test_output17.txt
+?? mobile/test_output18.txt
+?? mobile/test_output19.txt
+?? mobile/test_output2.txt
+?? mobile/test_output20.txt
+?? mobile/test_output21.txt
+?? mobile/test_output22.txt
+?? mobile/test_output23.txt
+?? mobile/test_output24.txt
+?? mobile/test_output25.txt
+?? mobile/test_output26.txt
+?? mobile/test_output27.txt
+?? mobile/test_output28.txt
+?? mobile/test_output29.txt
+?? mobile/test_output3.txt
+?? mobile/test_output30.txt
+?? mobile/test_output31.txt
+?? mobile/test_output32.txt
+?? mobile/test_output33.txt
+?? mobile/test_output34.txt
+?? mobile/test_output35.txt
+?? mobile/test_output36.txt
+?? mobile/test_output37.txt
+?? mobile/test_output38.txt
+?? mobile/test_output39.txt
+?? mobile/test_output4.txt
+?? mobile/test_output40.txt
+?? mobile/test_output41.txt
+?? mobile/test_output42.txt
+?? mobile/test_output43.txt
+?? mobile/test_output44.txt
+?? mobile/test_output45.txt
+?? mobile/test_output46.txt
+?? mobile/test_output47.txt
+?? mobile/test_output48.txt
+?? mobile/test_output49.txt
+?? mobile/test_output5.txt
+?? mobile/test_output50.txt
+?? mobile/test_output51.txt
+?? mobile/test_output52.txt
+?? mobile/test_output53.txt
+?? mobile/test_output54.txt
+?? mobile/test_output55.txt
+?? mobile/test_output56.txt
+?? mobile/test_output57.txt
+?? mobile/test_output58.txt
+?? mobile/test_output59.txt
+?? mobile/test_output6.txt
+?? mobile/test_output60.txt
+?? mobile/test_output61.txt
+?? mobile/test_output62.txt
+?? mobile/test_output63.txt
+?? mobile/test_output64.txt
+?? mobile/test_output65.txt
+?? mobile/test_output66.txt
+?? mobile/test_output67.txt
+?? mobile/test_output7.txt
+?? mobile/test_output70.txt
+?? mobile/test_output8.txt
+?? mobile/test_output9.txt
+?? mobile/test_result.txt
+?? mobile/test_result2.txt
+?? mobile/test_result3.txt
+?? mobile/test_run.txt
+?? mobile/test_run2.txt
+?? mobile/test_verify.txt
+?? mobile/tool/
+?? mobile/verify3.txt
+?? mobile/verify4.txt
+?? mobile/verify_output.txt
+?? mobile/verify_test.txt
+?? mobile/vs.txt
+?? query
+?? sales/migrations/0006_customer_whatsapp_salesorder_delivery_district_and_more.py
+?? start
+?? stop

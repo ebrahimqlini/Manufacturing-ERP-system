@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../services/api_client.dart';
@@ -9,7 +11,8 @@ class CounterManagementScreen extends StatefulWidget {
   const CounterManagementScreen({super.key});
 
   @override
-  State<CounterManagementScreen> createState() => _CounterManagementScreenState();
+  State<CounterManagementScreen> createState() =>
+      _CounterManagementScreenState();
 }
 
 class _CounterManagementScreenState extends State<CounterManagementScreen> {
@@ -86,10 +89,17 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
       _message = message;
       _isError = isError;
     });
+    final semantic = context.appColors;
+    final background = isError
+        ? semantic.errorContainer
+        : semantic.successContainer;
+    final foreground = isError
+        ? semantic.onErrorContainer
+        : semantic.onSuccessContainer;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message),
-        backgroundColor: isError ? Colors.red.shade700 : Colors.green.shade700,
+        content: Text(message, style: TextStyle(color: foreground)),
+        backgroundColor: background,
       ),
     );
   }
@@ -148,7 +158,9 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
             children: [
               TextFormField(
                 controller: endController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: context.tr('endReading'),
                   suffixText: counter.unit,
@@ -167,7 +179,9 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: rejectedController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: context.tr('rejectedQuantity'),
                   suffixText: counter.unit,
@@ -213,7 +227,9 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
       await service.closeCounter(
         counterId: counter.id,
         endReading: values['end']!,
-        rejectedQuantity: values['rejected']!.isEmpty ? null : values['rejected'],
+        rejectedQuantity: values['rejected']!.isEmpty
+            ? null
+            : values['rejected'],
       );
       if (!mounted) return;
       _showFeedback(context.tr('success'));
@@ -273,7 +289,9 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
     final reasonController = TextEditingController();
     final startController = TextEditingController(text: counter.startReading);
     final endController = TextEditingController(text: counter.endReading ?? '');
-    final rejectedController = TextEditingController(text: counter.rejectedQuantity ?? '');
+    final rejectedController = TextEditingController(
+      text: counter.rejectedQuantity ?? '',
+    );
     final values = await showDialog<Map<String, String>>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -296,20 +314,32 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: startController,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: context.tr('startReading')),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: context.tr('startReading'),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: endController,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: context.tr('endReading')),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: context.tr('endReading'),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: rejectedController,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: context.tr('rejectedQuantity')),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: context.tr('rejectedQuantity'),
+                  ),
                 ),
               ],
             ),
@@ -350,7 +380,9 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
         reason: values['reason']!,
         startReading: values['start']!.isEmpty ? null : values['start'],
         endReading: values['end']!.isEmpty ? null : values['end'],
-        rejectedQuantity: values['rejected']!.isEmpty ? null : values['rejected'],
+        rejectedQuantity: values['rejected']!.isEmpty
+            ? null
+            : values['rejected'],
       );
       if (!mounted) return;
       _showFeedback(context.tr('success'));
@@ -403,16 +435,23 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                     margin: const EdgeInsets.only(bottom: 16),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: _isError ? Colors.red.shade50 : Colors.green.shade50,
+                      color: _isError
+                          ? context.appColors.errorContainer
+                          : context.appColors.successContainer,
                       border: Border.all(
-                        color: _isError ? Colors.red.shade300 : Colors.green.shade300,
+                        color: (_isError
+                                ? context.appColors.error
+                                : context.appColors.success)
+                            .withValues(alpha: 0.4),
                       ),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       _message!,
                       style: TextStyle(
-                        color: _isError ? Colors.red.shade800 : Colors.green.shade800,
+                        color: _isError
+                            ? context.appColors.onErrorContainer
+                            : context.appColors.onSuccessContainer,
                       ),
                     ),
                   ),
@@ -461,7 +500,12 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                             const SizedBox(height: 8),
                             Text(
                               '${context.tr('unit')}: ${_selectedOrder!.unit}',
-                              style: const TextStyle(fontSize: 12, color: Colors.grey),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
                             ),
                           ],
                           const SizedBox(height: 12),
@@ -489,13 +533,17 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                                 ),
                               ],
                               onChanged: (value) {
-                                setState(() => _selectedOperationId = value ?? 0);
+                                setState(
+                                  () => _selectedOperationId = value ?? 0,
+                                );
                               },
                             ),
                           const SizedBox(height: 12),
                           TextField(
                             controller: _startReadingController,
-                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
                             decoration: InputDecoration(
                               labelText: context.tr('startReading'),
                               suffixText: _selectedOrder?.unit,
@@ -511,7 +559,9 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                           const SizedBox(height: 12),
                           TextField(
                             controller: _notesController,
-                            decoration: InputDecoration(labelText: context.tr('notes')),
+                            decoration: InputDecoration(
+                              labelText: context.tr('notes'),
+                            ),
                           ),
                           const SizedBox(height: 16),
                           ElevatedButton.icon(
@@ -526,10 +576,14 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                   const SizedBox(height: 16),
                   Text(
                     context.tr('counters'),
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  if (_selectedOrder == null || _selectedOrder!.counters.isEmpty)
+                  if (_selectedOrder == null ||
+                      _selectedOrder!.counters.isEmpty)
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(16),
@@ -545,11 +599,14 @@ class _CounterManagementScreenState extends State<CounterManagementScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     '#${counter.id} • ${counter.unit}',
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                   Chip(
                                     label: Text(

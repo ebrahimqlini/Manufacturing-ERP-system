@@ -1,0 +1,17 @@
+before_file: mobile/artifacts/phase11-rc/evidence/pubspec.yaml.before.txt
+after_file: mobile/pubspec.yaml
+before_raw_sha256: d66b99073cd5b3f4eb46bd443650d954c80a367bb136479861fd0cc36b3fa0e6
+after_raw_sha256: 4a0a874ec487474b131af7c59a4951e04cce1a5ea3c1baf391057c12a3bdf88c
+
+--- pubspec.yaml.before
++++ pubspec.yaml
+@@ -17,5 +17,5 @@
+ # In Windows, build-name is used as the major, minor, and patch parts
+ # of the product and file versions while build-number is used as the build suffix.
+-version: 1.0.2+3
++version: 1.0.3+4
+
+ environment:
+
+diff_hunks: 1
+note: diff text uses normalized line endings; hashes above are computed from raw file bytes.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Only the cache subdirectory used for downloaded APKs is exposed to the
+         package installer. Nothing else in the app is shareable. -->
+    <cache-path name="apk_updates" path="apk_updates/" />
+</paths>

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../../models/employee_models.dart';
 import '../../services/api_client.dart';
@@ -67,6 +68,7 @@ class _RecordResultDialogState extends State<RecordResultDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return AlertDialog(
       title: Text(context.tr('recordResult')),
       content: SingleChildScrollView(
@@ -80,15 +82,25 @@ class _RecordResultDialogState extends State<RecordResultDialog> {
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.red.shade50,
-                    border: Border.all(color: Colors.red.shade300),
+                    color: colors.errorContainer,
+                    border: Border.all(
+                      color: colors.error.withValues(alpha: 0.4),
+                    ),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text(_error!, style: TextStyle(color: Colors.red.shade800, fontSize: 12)),
+                  child: Text(
+                    _error!,
+                    style: TextStyle(
+                      color: colors.onErrorContainer,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
               TextFormField(
                 controller: _goodQtyController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: context.tr('goodQuantity'),
                 ),
@@ -106,7 +118,9 @@ class _RecordResultDialogState extends State<RecordResultDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _scrapQtyController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: context.tr('scrapQuantity'),
                 ),
@@ -124,9 +138,7 @@ class _RecordResultDialogState extends State<RecordResultDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _notesController,
-                decoration: InputDecoration(
-                  labelText: context.tr('notes'),
-                ),
+                decoration: InputDecoration(labelText: context.tr('notes')),
               ),
             ],
           ),
@@ -140,7 +152,14 @@ class _RecordResultDialogState extends State<RecordResultDialog> {
         ElevatedButton(
           onPressed: _isLoading ? null : _submit,
           child: _isLoading
-              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+              ? SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: colors.onPrimary,
+                  ),
+                )
               : Text(context.tr('submit')),
         ),
       ],
